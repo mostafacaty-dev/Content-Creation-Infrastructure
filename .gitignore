@@ -1,0 +1,26 @@
+# ملفاتك الشخصية: متترفعش على النت
+input/
+output/
+*.mp4
+*.mp3
+*.wav
+*.srt
+*.ass
+*.png
+*.jpg
+*.jpeg
+
+# ملفات النظام والمكتبات
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+.DS_Store
+Thumbs.db
+
+# أي سر أو مفتاح: متترفعش أبدًا
+.env
+*.key
+*.pem
+secrets.*
