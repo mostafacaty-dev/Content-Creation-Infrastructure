@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#050506">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="المحاولة رقم ٧ — لعبة ألغاز وهروب بالعربي المصري">
+<title>المحاولة رقم ٧</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{background:#040405;color:#efe6d6;font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Geeza Pro",system-ui,-apple-system,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.hidden{display:none!important}
+#app{position:fixed;inset:0}
+.screen{position:absolute;inset:0;display:none;flex-direction:column}
+.screen.on{display:flex}
+
+/* ---------- intro ---------- */
+#intro{background:radial-gradient(120% 80% at 50% 0%,#1b1512 0%,#0a0908 45%,#050506 100%);overflow-y:auto;align-items:center;justify-content:center;text-align:center;padding:calc(env(safe-area-inset-top) + 26px) 22px calc(env(safe-area-inset-bottom) + 22px)}
+.intro-inner{width:100%;max-width:430px;display:flex;flex-direction:column;gap:14px;align-items:center;margin:auto 0}
+.kicker{font-size:11.5px;letter-spacing:.34em;color:#c79a4b}
+#intro h1{font-size:clamp(25px,8.2vw,33px);line-height:1.38;margin:0;font-weight:700;text-shadow:0 2px 26px rgba(0,0,0,.85)}
+.lede{font-size:15px;line-height:1.95;color:#b9ad99;margin:0}
+.warn{display:flex;gap:10px;align-items:flex-start;text-align:right;background:rgba(184,65,47,.1);border:1px solid rgba(184,65,47,.34);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.85;color:#e7cfc6;width:100%}
+.warn p{margin:0}
+.warn-ico{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:#b8412f;color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:3px}
+.toggle{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);padding:11px 15px;border-radius:999px;font-size:13.5px;color:#d8cdb9;cursor:pointer;position:relative}
+.toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.tgl{width:38px;height:22px;border-radius:999px;background:#2a2620;position:relative;transition:background .2s;flex:0 0 auto}
+.tgl::after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#8b8172;transition:transform .2s,background .2s}
+.toggle input:checked + .tgl{background:#3f6b46}
+.toggle input:checked + .tgl::after{transform:translateX(-16px);background:#cfe9c8}
+.toggle input:focus-visible + .tgl{box-shadow:0 0 0 3px rgba(199,154,75,.4)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:14px;background:linear-gradient(180deg,#d8b06a,#a97f39);color:#1a1206;font-size:16px;font-weight:700;box-shadow:0 8px 24px rgba(199,154,75,.18),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .08s}
+.btn:active{transform:scale(.97)}
+.btn.big{width:100%;min-height:56px;font-size:17px}
+.btn.ghost{background:rgba(255,255,255,.06);color:#ddd2be;border:1px solid rgba(255,255,255,.14);box-shadow:none;font-weight:600}
+.fine{font-size:12px;color:#6f6659;margin:0}
+
+/* ---------- room ---------- */
+#room{background:#050506}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px 6px;z-index:5}
+.hud-title{font-size:12.5px;letter-spacing:.2em;color:#a99b81}
+.hud-actions{display:flex;gap:8px}
+.chip{font-size:11.5px;padding:8px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#cfc4ae}
+.chip.off{background:rgba(63,107,70,.22);border-color:rgba(120,190,130,.4);color:#bfe0bd}
+.stage{position:relative;flex:1;overflow:hidden;background:#0a0806}
+.wall{position:absolute;inset:0 0 24% 0;background:
+ radial-gradient(90% 60% at 50% 6%,rgba(255,201,138,.17),transparent 62%),
+ repeating-linear-gradient(90deg,rgba(255,255,255,.026) 0 1px,transparent 1px 34px),
+ linear-gradient(180deg,#1b1511,#130f0c 68%,#0d0a08)}
+.floor{position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(180deg,#191109,#0b0705);box-shadow:inset 0 14px 26px rgba(0,0,0,.85)}
+.floor::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.32) 0 2px,transparent 2px 48px)}
+.lamp{position:absolute;top:0;left:50%;transform:translateX(-50%);width:60px;height:40%;pointer-events:none;display:flex;flex-direction:column;align-items:center;z-index:2}
+.lamp-wire{width:1px;height:60%;background:linear-gradient(180deg,#2a2018,#4a3a28)}
+.bulb{width:15px;height:21px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 32%,#fff6e0,#ffc98a 62%,#8a6a3a);box-shadow:0 0 26px 11px rgba(255,201,138,.34),0 0 76px 32px rgba(255,201,138,.13);animation:bulbPulse 6s infinite}
+@keyframes bulbPulse{0%,86%,100%{opacity:1}88%{opacity:.5}90%{opacity:1}93%{opacity:.72}}
+.obj{position:absolute;padding:0;border-radius:8px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.62));z-index:3;transition:transform .1s}
+.obj:active{transform:scale(.975)}
+.obj svg{display:block;width:100%;height:100%}
+.obj.safe{animation:safeGlow 4.2s ease-in-out infinite}
+@keyframes safeGlow{0%,100%{filter:drop-shadow(0 10px 18px rgba(0,0,0,.62))}50%{filter:drop-shadow(0 10px 18px rgba(0,0,0,.62)) drop-shadow(0 0 12px rgba(199,154,75,.28))}}
+.door{left:4%;bottom:24%;width:26%;height:44%}
+.safe{left:37%;bottom:24%;width:31%;aspect-ratio:1/1;height:auto}
+.note{left:75%;top:25%;width:16%;aspect-ratio:4/5;height:auto;transform:rotate(-4deg)}
+.frame{left:19%;top:13%;width:15%;aspect-ratio:3/4;height:auto}
+.clock{left:58%;top:6%;width:12%;aspect-ratio:1/1;height:auto}
+.skirting{position:absolute;left:0;right:0;bottom:23%;height:2.6%;background:linear-gradient(180deg,#2c2118,#1a130e);box-shadow:0 3px 8px rgba(0,0,0,.65);z-index:2}
+.rug{position:absolute;left:50%;bottom:1.5%;width:64%;height:15%;transform:translateX(-50%);background:radial-gradient(60% 60% at 50% 42%,#3b2a21,#221813 72%);border-radius:50%;box-shadow:inset 0 0 26px rgba(0,0,0,.7),0 0 0 2px rgba(122,82,58,.16);z-index:1}
+.pool{position:absolute;left:50%;bottom:7%;width:58%;height:20%;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(255,201,138,.2),transparent 72%);filter:blur(7px);z-index:1}
+.vignette{position:absolute;inset:0;pointer-events:none;z-index:5;background:radial-gradient(125% 95% at 50% 28%,transparent 52%,rgba(0,0,0,.5) 100%)}
+.shade{width:46px;height:26px;background:linear-gradient(180deg,#2e2318,#171210);clip-path:polygon(16% 0,84% 0,100% 100%,0 100%);box-shadow:inset 0 -8px 12px rgba(255,201,138,.4);margin-top:-2px}
+.dust{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:.5;background-image:radial-gradient(1px 1px at 20% 30%,rgba(255,226,178,.55),transparent),radial-gradient(1px 1px at 70% 18%,rgba(255,226,178,.4),transparent),radial-gradient(1px 1px at 44% 62%,rgba(255,226,178,.35),transparent),radial-gradient(1px 1px at 84% 52%,rgba(255,226,178,.45),transparent),radial-gradient(1px 1px at 12% 74%,rgba(255,226,178,.3),transparent);animation:dustFloat 18s linear infinite}
+@keyframes dustFloat{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-12px,0)}100%{transform:translate3d(0,0,0)}}
+.lamp-wire{width:1px;height:52%;background:linear-gradient(180deg,#2a2018,#4a3a28)}
+.stage-foot{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 12px);text-align:center;font-size:12px;color:#7d7365;z-index:6;pointer-events:none}
+
+/* ---------- sheet ---------- */
+.sheet{position:absolute;left:0;right:0;bottom:0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px);background:linear-gradient(180deg,rgba(20,17,14,.97),rgba(9,8,7,.99));border-top:1px solid rgba(255,255,255,.08);border-radius:18px 18px 0 0;transform:translateY(115%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:25}
+.sheet.on{transform:translateY(0)}
+.sheet-body h3{margin:0 0 6px;font-size:16px;color:#e9dcc2}
+.sheet-body p{margin:0 0 14px;font-size:14.5px;line-height:1.95;color:#b8ab95}
+.sheet-body .btn{width:100%}
+
+/* ---------- overlays ---------- */
+.overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,4,5,.88);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:30}
+.overlay.on{display:flex}
+.panel{width:100%;max-width:430px;background:linear-gradient(180deg,#171311,#0d0b0a);border:1px solid rgba(199,154,75,.22);border-radius:20px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.7);max-height:calc(100dvh - 36px);overflow-y:auto}
+.panel-kicker{font-size:11px;letter-spacing:.3em;color:#c79a4b}
+.panel h2{margin:6px 0 12px;font-size:21px}
+.riddle{margin:0 0 16px;font-size:15.5px;line-height:2.05;color:#c8bca6;background:rgba(255,255,255,.03);border-right:3px solid rgba(199,154,75,.5);padding:10px 12px;border-radius:8px}
+.code-input{width:100%;text-align:center;font-size:34px;letter-spacing:.4em;padding:12px 10px 12px 22px;border-radius:14px;background:#0a0806;border:1px solid rgba(199,154,75,.35);color:#ffd89a;font-variant-numeric:tabular-nums;direction:ltr;font-family:ui-monospace,Menlo,Consolas,monospace}
+.code-input::placeholder{color:#4a4238}
+.code-input:focus{outline:none;border-color:#c79a4b;box-shadow:0 0 0 3px rgba(199,154,75,.16)}
+.puzzle-msg{min-height:22px;font-size:13.5px;color:#d98d78;margin:10px 0 6px;text-align:center;line-height:1.7}
+.puzzle-msg.ok{color:#a8cf9b}
+.panel-actions{display:flex;gap:8px;flex-wrap:wrap}
+.panel-actions .btn{flex:1 1 auto;min-height:48px;font-size:15px}
+
+/* ---------- reveal ---------- */
+.reveal-wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+.polaroid{width:min(70vw,270px);aspect-ratio:1/1.12;background:#e9e2d2;padding:10px 10px 44px;border-radius:3px;box-shadow:0 26px 60px rgba(0,0,0,.8);perspective:900px;cursor:pointer}
+.polaroid-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,.9,.2,1)}
+.polaroid.flipped .polaroid-inner{transform:rotateY(180deg)}
+.face-front,.face-back{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:2px;overflow:hidden}
+.face-front{background:#2b2620;display:grid;place-items:center}
+.face-back{transform:rotateY(180deg);background:#efe8d8;color:#2a231a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;text-align:center}
+.face-back p{margin:0;font-size:16px;line-height:1.95;font-weight:700}
+.face-back span{font-size:11.5px;color:#7a6a52}
+.reveal-tap{font-size:12.5px;color:#8d8271;margin:0}
+.ending-title{font-size:22px;margin:0 0 10px}
+.stats{display:flex;gap:10px;margin:14px 0 18px;flex-wrap:wrap}
+.stat{flex:1 1 40%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:19px;color:#e5c68a}
+.stat span{font-size:11.5px;color:#8d8271}
+
+/* ---------- scares ---------- */
+#flicker{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:60}
+#flicker.on{animation:flick .8s steps(1,end) 1}
+@keyframes flick{0%{opacity:0}8%{opacity:.94}16%{opacity:.04}26%{opacity:.86}34%{opacity:.08}44%{opacity:.72}56%{opacity:.02}70%{opacity:.52}100%{opacity:0}}
+#face{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;z-index:70;background:rgba(0,0,0,.42)}
+#face.on{animation:faceIn 1.2s ease-out 1}
+@keyframes faceIn{0%{opacity:0;transform:scale(.55)}6%{opacity:1;transform:scale(1.06)}12%{transform:scale(1)}86%{opacity:1;transform:scale(1.03)}100%{opacity:0;transform:scale(1.12)}}
+#face svg{width:min(76vw,330px);height:auto;filter:contrast(1.3) saturate(.35) brightness(1.04) drop-shadow(0 0 44px rgba(0,0,0,.95))}
+@media (prefers-reduced-motion: reduce){.bulb,.dust,.obj.safe{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= intro ================= -->
+  <section id="intro" class="screen on">
+    <div class="intro-inner">
+      <div class="kicker">المحاولة رقم ٧</div>
+      <h1>صحي في بيت قديم<br>ومش فاكر حاجة</h1>
+      <p class="lede">حاولت تهرب ٦ مرات. كل مرة نسيت. المرة دي سايب لنفسك رسايل في الأوضة.</p>
+      <div class="warn">
+        <span class="warn-ico">!</span>
+        <p>قبل ما تبدأ: اللعبة فيها خضات مفاجئة وأصوات عالية. لو مش حابب، اقفلها من الزرار اللي تحت.</p>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="intro-scare">
+        <span class="tgl"></span>
+        <span class="tgl-label">من غير خضات ولا صوت</span>
+      </label>
+      <button id="btn-start" class="btn big">ابدأ</button>
+      <p class="fine">الأوضة الأولى من ٥ — التقدم بيتحفظ لوحدو</p>
+    </div>
+  </section>
+
+  <!-- ================= room ================= -->
+  <section id="room" class="screen">
+    <div class="hud">
+      <div class="hud-title">الأوضة الأولى</div>
+      <div class="hud-actions">
+        <button id="btn-scare" class="chip" aria-pressed="true">الخضات: شغالة</button>
+        <button id="btn-reset" class="chip">من الأول</button>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="wall"></div>
+      <div class="floor"></div>
+      <div class="skirting"></div>
+      <div class="pool"></div>
+      <div class="lamp"><div class="lamp-wire"></div><div class="shade"></div><div class="bulb" id="bulb"></div></div>
+
+      <button class="obj door" id="obj-door" aria-label="الباب">
+        <svg viewBox="0 0 100 180" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="2" y="0" width="96" height="180" rx="3" fill="#291e15"/>
+          <rect x="7" y="4" width="86" height="176" rx="2" fill="#3a2a1d"/>
+          <rect x="16" y="16" width="68" height="58" rx="2" fill="none" stroke="#241a12" stroke-width="3"/>
+          <rect x="16" y="92" width="68" height="66" rx="2" fill="none" stroke="#241a12" stroke-width="3"/>
+          <circle cx="78" cy="86" r="5" fill="#c79a4b" opacity=".85"/>
+          <rect x="70" y="80" width="4" height="12" rx="2" fill="#8a6a3a"/>
+        </svg>
+      </button>
+
+      <button class="obj frame" id="obj-frame" aria-label="صورة على الحيطة">
+        <svg viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="2" y="2" width="96" height="116" rx="2" fill="#3a2c1e"/>
+          <rect x="9" y="9" width="82" height="102" fill="#1d1a16"/>
+          <circle cx="33" cy="46" r="9" fill="#4a4238"/><circle cx="67" cy="46" r="9" fill="#4a4238"/>
+          <circle cx="50" cy="82" r="7" fill="#4a4238"/>
+          <g stroke="#a8a094" stroke-width="1.6" opacity=".7">
+            <line x1="26" y1="39" x2="40" y2="53"/><line x1="40" y1="39" x2="26" y2="53"/>
+            <line x1="60" y1="39" x2="74" y2="53"/><line x1="74" y1="39" x2="60" y2="53"/>
+            <line x1="44" y1="76" x2="56" y2="88"/><line x1="56" y1="76" x2="44" y2="88"/>
+          </g>
+        </svg>
+      </button>
+
+      <button class="obj clock" id="obj-clock" aria-label="ساعة على الحيطة">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="#141110" stroke="#3a2f22" stroke-width="4"/>
+          <circle cx="50" cy="50" r="38" fill="none" stroke="#2a231a" stroke-width="1"/>
+          <g stroke="#5a4a34" stroke-width="2">
+            <line x1="50" y1="14" x2="50" y2="20"/><line x1="50" y1="80" x2="50" y2="86"/>
+            <line x1="14" y1="50" x2="20" y2="50"/><line x1="80" y1="50" x2="86" y2="50"/>
+          </g>
+          <line x1="50" y1="50" x2="71" y2="56" stroke="#c79a4b" stroke-width="4" stroke-linecap="round"/>
+          <line x1="50" y1="50" x2="41" y2="79" stroke="#e5c68a" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="50" cy="50" r="3" fill="#c79a4b"/>
+        </svg>
+      </button>
+
+      <button class="obj safe" id="obj-safe" aria-label="خزنة">
+        <svg viewBox="0 0 120 120" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="2" y="2" width="116" height="116" rx="6" fill="#1b2024"/>
+          <rect x="8" y="8" width="104" height="104" rx="4" fill="#2a3136"/>
+          <rect x="14" y="14" width="92" height="92" rx="3" fill="none" stroke="#12171a" stroke-width="2"/>
+          <circle cx="58" cy="60" r="30" fill="#39424a" stroke="#151a1d" stroke-width="2"/>
+          <circle cx="58" cy="60" r="22" fill="#4a545c"/>
+          <circle cx="58" cy="60" r="3" fill="#c79a4b"/>
+          <line x1="58" y1="60" x2="58" y2="44" stroke="#c79a4b" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="58" y1="60" x2="70" y2="64" stroke="#8a7a5a" stroke-width="2" stroke-linecap="round"/>
+          <rect x="96" y="52" width="10" height="16" rx="3" fill="#8a6a3a"/>
+          <circle cx="20" cy="20" r="2.5" fill="#12171a"/><circle cx="100" cy="20" r="2.5" fill="#12171a"/>
+          <circle cx="20" cy="100" r="2.5" fill="#12171a"/><circle cx="100" cy="100" r="2.5" fill="#12171a"/>
+        </svg>
+      </button>
+
+      <button class="obj note" id="obj-note" aria-label="ورقة على الحيطة">
+        <svg viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="4" y="6" width="92" height="110" rx="2" fill="#d9d0ba"/>
+          <g stroke="#8b8272" stroke-width="2" opacity=".5">
+            <line x1="16" y1="28" x2="84" y2="28"/><line x1="16" y1="44" x2="84" y2="44"/>
+            <line x1="16" y1="60" x2="70" y2="60"/><line x1="16" y1="76" x2="84" y2="76"/>
+            <line x1="16" y1="92" x2="58" y2="92"/>
+          </g>
+          <rect x="30" y="0" width="40" height="12" fill="#cbbf9e" opacity=".85"/>
+        </svg>
+      </button>
+
+      <div class="dust"></div>
+      <div class="vignette"></div>
+      <div class="stage-foot">دوس على أي حاجة في الأوضة</div>
+    </div>
+
+    <div class="sheet" id="sheet" aria-hidden="true">
+      <div class="sheet-body">
+        <h3 id="sheet-title"></h3>
+        <p id="sheet-text"></p>
+        <button class="btn ghost" id="sheet-close">تمام</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= puzzle ================= -->
+  <div id="puzzle" class="overlay" role="dialog" aria-modal="true" aria-labelledby="puzzle-title">
+    <div class="panel">
+      <div class="panel-kicker">الخزنة</div>
+      <h2 id="puzzle-title">تلات أرقام</h2>
+      <p class="riddle">تلات أرقام مجموعهم ١١.<br>الأول ضعف التاني،<br>والتالت أكبر من الأول بواحد.</p>
+      <input id="code" class="code-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="---" aria-label="كود الخزنة">
+      <div id="puzzle-msg" class="puzzle-msg" role="status" aria-live="polite"></div>
+      <div class="panel-actions">
+        <button class="btn" id="btn-open">افتح الخزنة</button>
+        <button class="btn ghost" id="btn-hint">تلميح</button>
+        <button class="btn ghost" id="btn-close-puzzle">اقفل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= reveal ================= -->
+  <div id="reveal" class="overlay" role="dialog" aria-modal="true" aria-label="اللي جوه الخزنة">
+    <div class="reveal-wrap">
+      <div class="polaroid" id="polaroid" style="position:relative">
+        <div class="polaroid-inner">
+          <div class="face-front">
+            <svg viewBox="0 0 100 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="width:100%;height:100%">
+              <defs>
+                <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d6150"/><stop offset="1" stop-color="#1c1813"/></linearGradient>
+                <radialGradient id="pv" cx="50%" cy="40%" r="64%"><stop offset="55%" stop-color="rgba(0,0,0,0)"/><stop offset="100%" stop-color="rgba(0,0,0,.72)"/></radialGradient>
+              </defs>
+              <rect width="100" height="120" fill="url(#pg)"/>
+              <ellipse cx="50" cy="44" rx="19" ry="23" fill="#16130f"/>
+              <path d="M13 120 C13 92 30 76 50 76 C70 76 87 92 87 120 Z" fill="#16130f"/>
+              <path d="M38 26 C44 18 56 18 62 26" stroke="#9c9184" stroke-width="1.6" fill="none" opacity=".18"/>
+              <rect width="100" height="120" fill="url(#pv)"/>
+              <g fill="#efe8d8" opacity=".13"><circle cx="22" cy="22" r=".9"/><circle cx="76" cy="16" r=".8"/><circle cx="66" cy="62" r=".9"/><circle cx="30" cy="72" r=".8"/><circle cx="50" cy="100" r=".9"/></g>
+            </svg>
+          </div>
+          <div class="face-back">
+            <p>دي مش أول مرة تحاول تهرب</p>
+            <span>مكتوبة بإيدك ورا الصورة</span>
+          </div>
+        </div>
+        <div style="position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:12px;color:#7a6a52">٢٠١٩</div>
+      </div>
+      <p class="reveal-tap" id="reveal-tap">دوس على الصورة</p>
+      <button class="btn hidden" id="btn-after-reveal">كمّل</button>
+    </div>
+  </div>
+
+  <!-- ================= ending ================= -->
+  <div id="ending" class="overlay" role="dialog" aria-modal="true" aria-label="نهاية الأوضة الأولى">
+    <div class="panel">
+      <div class="panel-kicker">الأوضة ١ من ٥</div>
+      <h2 class="ending-title">الأوضة الأولى خلصت</h2>
+      <p style="margin:0;font-size:14.5px;line-height:2;color:#b8ab95">الباب اللي بعدها لسه مقفول. جرّب الأوضة دي، وقوللي رأيك، وبعدها نفتح التانية.</p>
+      <div class="stats">
+        <div class="stat"><b id="stat-wrong">0</b><span>محاولات غلط</span></div>
+        <div class="stat"><b id="stat-hint">0</b><span>تلميحات</span></div>
+      </div>
+      <div class="panel-actions">
+        <button class="btn" id="btn-back-room">ارجع للأوضة</button>
+        <button class="btn ghost" id="btn-wipe">امسح التقدم</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="flicker" aria-hidden="true"></div>
+  <div id="face" aria-hidden="true">
+    <svg viewBox="0 0 200 260">
+      <defs>
+        <radialGradient id="fg" cx="50%" cy="34%" r="68%">
+          <stop offset="0" stop-color="#efe7d8"/><stop offset="58%" stop-color="#bcb2a1"/><stop offset="100%" stop-color="#2f2a23"/>
+        </radialGradient>
+      </defs>
+      <path d="M100 6 C46 6 32 44 32 98 C32 134 39 166 56 192 C70 214 85 230 100 230 C115 230 130 214 144 192 C161 166 168 134 168 98 C168 44 154 6 100 6 Z" fill="url(#fg)"/>
+      <path d="M32 102 C26 40 58 0 100 0 C142 0 174 40 168 102 C160 58 148 40 100 40 C52 40 40 58 32 102 Z" fill="#080706"/>
+      <ellipse cx="71" cy="106" rx="19" ry="27" fill="#050404"/>
+      <ellipse cx="129" cy="106" rx="19" ry="27" fill="#050404"/>
+      <path d="M99 122 L92 172 L108 172 Z" fill="#4f483d" opacity=".14"/>
+      <path d="M84 198 C92 192 108 192 116 198 C110 214 90 214 84 198 Z" fill="#080706"/>
+      <path d="M91 201 L109 201" stroke="#9c8e79" stroke-width="1.4" opacity=".45"/>
+      <path d="M100 6 C74 8 56 26 48 56" stroke="#1b1815" stroke-width="10" fill="none" opacity=".5"/>
+      <path d="M100 6 C126 8 144 26 152 56" stroke="#1b1815" stroke-width="10" fill="none" opacity=".5"/>
+    </svg>
+  </div>
+</div>
+
+<style>
+.obj.safe.opened{animation:none;filter:drop-shadow(0 0 16px rgba(255,201,138,.5))}
+.obj.safe.opened .dial-glow{opacity:1}
+button{touch-action:manipulation}
+.stage-foot{transition:opacity .4s}
+</style>
+<script>
+(function(){
+  'use strict';
+
+  var KEY = 'm7_save_v1';
+  var S = { intro:false, safe:false, streak:0, wrong:0, hint:0, scare:true };
+
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) { var o = JSON.parse(raw); for (var k in S) { if (o[k] !== undefined) S[k] = o[k]; } }
+  } catch (e) {}
+
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function el(id){ return document.getElementById(id); }
+  function show(id){ el(id).classList.add('on'); }
+  function hide(id){ el(id).classList.remove('on'); }
+
+  /* ---------------- audio (all synthesized, no files) ---------------- */
+  var AC = null, MASTER = null, AMB = null;
+
+  function ctx(){
+    if (!S.scare) return null;
+    try {
+      if (!AC) {
+        var C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return null;
+        AC = new C();
+        MASTER = AC.createGain();
+        MASTER.gain.value = 0.6;
+        MASTER.connect(AC.destination);
+      }
+      if (AC.state === 'suspended') { AC.resume(); }
+      MASTER.gain.value = 0.6;
+      return AC;
+    } catch (e) { return null; }
+  }
+  function noiseSrc(dur){
+    var c = ctx(); if (!c) return null;
+    var len = Math.floor(c.sampleRate * dur);
+    var b = c.createBuffer(1, len, c.sampleRate);
+    var d = b.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    var s = c.createBufferSource(); s.buffer = b; return s;
+  }
+  function beep(freq, dur, type, vol){
+    var c = ctx(); if (!c) return;
+    var t = c.currentTime;
+    var o = c.createOscillator(); o.type = type || 'sine'; o.frequency.value = freq;
+    var g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.15, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.1));
+    o.connect(g); g.connect(MASTER); o.start(t); o.stop(t + (dur || 0.1) + 0.02);
+  }
+  function buzz(){
+    var c = ctx(); if (!c) return;
+    var t = c.currentTime;
+    var o = c.createOscillator(); o.type = 'square'; o.frequency.value = 58;
+    var g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+    o.connect(g); g.connect(MASTER); o.start(t); o.stop(t + 0.55);
+  }
+  function whisper(){
+    var c = ctx(); if (!c) return;
+    var src = noiseSrc(2); if (!src) return;
+    var t = c.currentTime;
+    var bp1 = c.createBiquadFilter(); bp1.type = 'bandpass'; bp1.frequency.value = 1650; bp1.Q.value = 1.1;
+    var bp2 = c.createBiquadFilter(); bp2.type = 'bandpass'; bp2.frequency.value = 820; bp2.Q.value = 2.4;
+    var g = c.createGain();
+    var lfo = c.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 6.5;
+    var lg = c.createGain(); lg.gain.value = 0.22;
+    lfo.connect(lg); lg.connect(g.gain);
+    src.connect(bp1); bp1.connect(bp2); bp2.connect(g);
+    var pan = null, po = null, pg = null;
+    if (c.createStereoPanner) {
+      pan = c.createStereoPanner();
+      po = c.createOscillator(); po.frequency.value = 0.8;
+      pg = c.createGain(); pg.gain.value = 0.75;
+      po.connect(pg); pg.connect(pan.pan);
+      g.connect(pan); pan.connect(MASTER);
+      po.start(t); po.stop(t + 2.1);
+    } else { g.connect(MASTER); }
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.4, t + 0.35);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.9);
+    src.start(t); src.stop(t + 2);
+    lfo.start(t); lfo.stop(t + 2.1);
+  }
+  function scream(){
+    var c = ctx(); if (!c) return;
+    var t = c.currentTime;
+    var o = c.createOscillator(); o.type = 'sawtooth';
+    o.frequency.setValueAtTime(920, t);
+    o.frequency.exponentialRampToValueAtTime(115, t + 1.05);
+    var sh = c.createWaveShaper();
+    var curve = new Float32Array(1024);
+    for (var i = 0; i < 1024; i++) { var x = i / 512 - 1; curve[i] = Math.tanh(x * 4.5); }
+    sh.curve = curve;
+    var g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.6, t + 0.04);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.25);
+    o.connect(sh); sh.connect(g); g.connect(MASTER); o.start(t); o.stop(t + 1.3);
+
+    var n = noiseSrc(1.2);
+    if (n) {
+      var hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 900;
+      var ng = c.createGain();
+      ng.gain.setValueAtTime(0.55, t);
+      ng.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+      n.connect(hp); hp.connect(ng); ng.connect(MASTER); n.start(t); n.stop(t + 1.2);
+    }
+    var sub = c.createOscillator(); sub.type = 'sine';
+    sub.frequency.setValueAtTime(72, t);
+    sub.frequency.exponentialRampToValueAtTime(36, t + 0.9);
+    var sg = c.createGain();
+    sg.gain.setValueAtTime(0.55, t);
+    sg.gain.exponentialRampToValueAtTime(0.0001, t + 1);
+    sub.connect(sg); sg.connect(MASTER); sub.start(t); sub.stop(t + 1.05);
+  }
+  function startAmbience(){
+    var c = ctx(); if (!c || AMB) return;
+    var t = c.currentTime;
+    AMB = c.createGain();
+    AMB.gain.setValueAtTime(0.0001, t);
+    AMB.gain.exponentialRampToValueAtTime(0.1, t + 2.5);
+    AMB.connect(MASTER);
+    var o1 = c.createOscillator(); o1.type = 'sine'; o1.frequency.value = 51;
+    var o2 = c.createOscillator(); o2.type = 'sine'; o2.frequency.value = 77;
+    var g2 = c.createGain(); g2.gain.value = 0.35;
+    o1.connect(AMB); o2.connect(g2); g2.connect(AMB);
+    var n = noiseSrc(4);
+    if (n) {
+      n.loop = true;
+      var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 400;
+      var ng = c.createGain(); ng.gain.value = 0.05;
+      n.connect(lp); lp.connect(ng); ng.connect(AMB); n.start();
+      AMB.n = n;
+    }
+    o1.start(); o2.start();
+    AMB.o = [o1, o2];
+  }
+  function stopAmbience(){
+    if (!AMB || !AC) return;
+    var a = AMB; AMB = null;
+    try {
+      a.gain.cancelScheduledValues(AC.currentTime);
+      a.gain.setValueAtTime(Math.max(a.gain.value, 0.0001), AC.currentTime);
+      a.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + 0.25);
+    } catch (e) {}
+    setTimeout(function(){
+      try { if (a.o) a.o.forEach(function(x){ x.stop(); }); if (a.n) a.n.stop(); } catch (e) {}
+    }, 400);
+  }
+
+  /* ---------------- scares ---------------- */
+  function flickerLight(){
+    var f = el('flicker');
+    f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
+    buzz();
+    setTimeout(function(){ f.classList.remove('on'); }, 900);
+  }
+  function showFace(){
+    var f = el('face');
+    f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
+    scream();
+    setTimeout(function(){ f.classList.remove('on'); }, 1300);
+  }
+
+  /* ---------------- state ui ---------------- */
+  function updateChip(){
+    var b = el('btn-scare');
+    b.textContent = S.scare ? 'الخضات: شغالة' : 'الخضات: مقفولة';
+    b.classList.toggle('off', !S.scare);
+    b.setAttribute('aria-pressed', String(!S.scare));
+    el('intro-scare').checked = !S.scare;
+  }
+  function setScare(on){
+    S.scare = on; save(); updateChip();
+    if (!on) {
+      stopAmbience();
+      try { if (MASTER) MASTER.gain.value = 0; if (AC && AC.state === 'running') AC.suspend(); } catch (e) {}
+      el('flicker').classList.remove('on');
+      el('face').classList.remove('on');
+    } else {
+      ctx();
+      if (el('room').classList.contains('on')) startAmbience();
+    }
+  }
+
+  /* ---------------- room objects ---------------- */
+  function sheet(title, text){
+    el('sheet-title').textContent = title;
+    el('sheet-text').textContent = text;
+    el('sheet').classList.add('on');
+  }
+  el('sheet-close').addEventListener('click', function(){ el('sheet').classList.remove('on'); });
+
+  el('obj-door').addEventListener('click', function(){
+    beep(180, 0.08, 'triangle', 0.1);
+    sheet('الباب', 'مقفول من بره. مفيش مفتاح في جيبك، ومفيش كالون من ناحية الأوضة. حاجة هنا لازم تفتحلك الطريق.');
+  });
+  el('obj-frame').addEventListener('click', function(){
+    beep(200, 0.08, 'triangle', 0.1);
+    sheet('صورة عيلة', 'تلات وشوش. كل الوشوش مخدوشة بقلم، إلا واحد لسه باين. مش فاكره.');
+  });
+  el('obj-clock').addEventListener('click', function(){
+    beep(240, 0.08, 'triangle', 0.1);
+    sheet('ساعة', 'واقفة على ٣:٣٣. البطارية مش ناقصة، بس العقارب مش بتتحرك.');
+  });
+  el('obj-note').addEventListener('click', function(){
+    beep(260, 0.08, 'triangle', 0.1);
+    sheet('ورقة ملزوقة', 'مكتوبة بقلم رصاص، بإيدك: «لو لقيت الورقة دي يبقى نسيت تاني. أنا اللي كتبتها. أنا. المحاولة رقم ٦.»');
+  });
+  el('obj-safe').addEventListener('click', function(){
+    beep(300, 0.08, 'triangle', 0.12);
+    if (S.safe) { showReveal(); } else { openPuzzle(); }
+  });
+
+  /* ---------------- puzzle ---------------- */
+  var codeEl = el('code');
+  var msgEl = el('puzzle-msg');
+
+  function openPuzzle(){
+    msgEl.textContent = '';
+    msgEl.classList.remove('ok');
+    codeEl.value = '';
+    show('puzzle');
+    setTimeout(function(){ try { codeEl.focus(); } catch (e) {} }, 250);
+  }
+  function closePuzzle(){ hide('puzzle'); try { codeEl.blur(); } catch (e) {} }
+
+  function normalize(v){
+    var map = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
+    return String(v || '').replace(/[٠-٩]/g, function(d){ return map[d] || d; }).replace(/[^0-9]/g, '');
+  }
+
+  function submit(){
+    var v = normalize(codeEl.value);
+    if (v.length !== 3) {
+      msgEl.classList.remove('ok');
+      msgEl.textContent = 'اكتب تلات أرقام.';
+      return;
+    }
+    if (v === '425') { openSafe(); return; }
+    wrongAnswer();
+  }
+
+  function wrongAnswer(){
+    S.wrong++;
+    S.streak = S.streak >= 3 ? 1 : S.streak + 1;
+    save();
+    msgEl.classList.remove('ok');
+    if (!S.scare) {
+      msgEl.textContent = 'مش صح. جرّب تاني.';
+      beep(150, 0.12, 'triangle', 0.1);
+      codeEl.value = '';
+      return;
+    }
+    if (S.streak === 1) {
+      flickerLight();
+      msgEl.textContent = 'اللمبة رمشت.';
+    } else if (S.streak === 2) {
+      whisper();
+      msgEl.textContent = 'سمعت حاجة... زي حد بيتكلم من بعيد.';
+    } else {
+      showFace();
+      msgEl.textContent = 'فيه وش كان واقف قدامك.';
+    }
+    codeEl.value = '';
+  }
+
+  function openSafe(){
+    S.safe = true; S.streak = 0; save();
+    msgEl.classList.add('ok');
+    msgEl.textContent = 'الخزنة فتحت.';
+    beep(520, 0.09, 'triangle', 0.18);
+    setTimeout(function(){ beep(660, 0.11, 'triangle', 0.16); }, 130);
+    setTimeout(function(){ beep(880, 0.22, 'sine', 0.14); }, 280);
+    setTimeout(function(){
+      closePuzzle();
+      el('obj-safe').classList.add('opened');
+      setTimeout(showReveal, 650);
+    }, 450);
+  }
+
+  el('btn-open').addEventListener('click', submit);
+  el('btn-close-puzzle').addEventListener('click', closePuzzle);
+  el('code').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+  el('btn-hint').addEventListener('click', function(){
+    S.hint++; save();
+    msgEl.classList.add('ok');
+    msgEl.textContent = 'التاني أصغر رقم. جرّب ١ أو ٢ أو ٣ في التاني، وشوف المجموع بيطلع ١١ امتى.';
+    beep(420, 0.09, 'sine', 0.1);
+  });
+
+  /* ---------------- reveal ---------------- */
+  function showReveal(){
+    var p = el('polaroid');
+    p.classList.remove('flipped');
+    el('reveal-tap').classList.remove('hidden');
+    el('reveal-tap').textContent = 'دوس على الصورة';
+    el('btn-after-reveal').classList.add('hidden');
+    show('reveal');
+  }
+  el('polaroid').addEventListener('click', function(){
+    var p = el('polaroid');
+    if (p.classList.contains('flipped')) return;
+    p.classList.add('flipped');
+    beep(300, 0.12, 'sine', 0.12);
+    setTimeout(function(){
+      el('reveal-tap').classList.add('hidden');
+      el('btn-after-reveal').classList.remove('hidden');
+    }, 520);
+  });
+  el('btn-after-reveal').addEventListener('click', function(){
+    hide('reveal');
+    el('stat-wrong').textContent = String(S.wrong);
+    el('stat-hint').textContent = String(S.hint);
+    show('ending');
+  });
+  el('btn-back-room').addEventListener('click', function(){ hide('ending'); });
+
+  /* ---------------- reset + start ---------------- */
+  function wipe(){
+    S = { intro:false, safe:false, streak:0, wrong:0, hint:0, scare:S.scare };
+    save();
+    el('obj-safe').classList.remove('opened');
+    stopAmbience();
+    hide('ending'); hide('reveal'); hide('puzzle'); hide('room'); hide('sheet');
+    el('intro-scare').checked = !S.scare;
+    updateChip();
+    show('intro');
+  }
+  el('btn-wipe').addEventListener('click', wipe);
+  el('btn-reset').addEventListener('click', function(){
+    el('sheet-title').textContent = 'نبدأ من الأول؟';
+    el('sheet-text').textContent = 'ده هيمسح التقدم اللي محفوظ في الأوضة دي.';
+    el('sheet').classList.add('on');
+    var b = el('sheet-close');
+    b.textContent = 'مسح';
+    b.onclick = function(){ b.textContent = 'تمام'; b.onclick = null; wipe(); };
+  });
+
+  function startGame(){
+    S.intro = true; save();
+    hide('intro');
+    show('room');
+    if (S.safe) el('obj-safe').classList.add('opened');
+    startAmbience();
+    setTimeout(function(){
+      var f = document.querySelector('.stage-foot');
+      if (f) f.style.opacity = '0';
+    }, 4200);
+  }
+  el('btn-start').addEventListener('click', startGame);
+  el('intro-scare').addEventListener('change', function(){
+    setScare(!this.checked);
+  });
+  el('btn-scare').addEventListener('click', function(){ setScare(!S.scare); });
+
+  /* ---------------- boot ---------------- */
+  updateChip();
+  if (S.intro) {
+    hide('intro');
+    show('room');
+    if (S.safe) el('obj-safe').classList.add('opened');
+  }
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) { stopAmbience(); }
+    else if (S.scare && el('room').classList.contains('on')) { startAmbience(); }
+  });
+})();
+</script>
+</body>
+</html>
