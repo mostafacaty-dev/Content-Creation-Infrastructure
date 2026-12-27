@@ -451,7 +451,7 @@ function openMap(){
 function openPuzzle(pid){
   var p=PZ[pid];if(!p)return;
   if(S.solved[pid]){p.after?p.after():sheet(p.title,'ده اتحل خلاص.');return;}
-  if(p.gate&&!p.gate()){sheet(p.title,p.gateMsg||'لسه مش وقته.');return;}
+  if(p.gate&&!p.gate()){sheet(p.title,(typeof p.gateMsg==='function'?p.gateMsg():(p.gateMsg||'لسه مش وقته.')));return;}
   var body='';
   body+='<div class="panel-kicker">'+p.kicker+'</div><h2>'+p.title+'</h2>';
   body+=p.prompt?p.prompt():'';
@@ -511,14 +511,14 @@ function seatAnswer(){var f=S.rnd.father,w=S.rnd.window;return {adam:OPP[f],moth
 /* ============ puzzles ============ */
 var PZ={};
 PZ.safe={kicker:'أوضة النوم',title:'الخزنة',obj:'safe',
-  hints:['الورق متقسم تلات حتت: المجموع، والأول ضعف التاني، والتالت أكبر من الأول بواحد. لو لسه ما لقيتش حتة، دور تحت المخدة وورا المراية وجوه الكتاب.',
+  hints:['الورق متقسم تلات حتت، وكل حتة في مكان مختلف في الأوضة: واحدة تحت المخدة، وواحدة ورا المراية، وواحدة جوه الكتاب.',
          'خد التاني = ن. يبقى الأول ٢ن والتالت ٢ن+١. المجموع ٥ن+١. عوّض بالمجموع اللي عندك وطلع ن، وبعدها الأول والتالت.'],
   prompt:function(){
     var f=S.found;
     return '<div class="quote">'+
-      (f.c1?'<div>• مجموعهم '+S.rnd.safeSum+'</div>':'<div style="opacity:.4">• ورقة المجموع: لسه ما لقيتها</div>')+
-      (f.c2?'<div>• الأول ضعف التاني</div>':'<div style="opacity:.4">• ورقة «الأول ضعف التاني»: لسه ما لقيتها</div>')+
-      (f.c3?'<div>• التالت أكبر من الأول بواحد</div>':'<div style="opacity:.4">• ورقة «التالت أكبر من الأول بواحد»: لسه ما لقيتها</div>')+
+      (f.c1?'<div>• ورقة ١ — مجموعهم '+S.rnd.safeSum+'</div>':'<div style="opacity:.4">• ورقة ١: لسه ما لقيتها</div>')+
+      (f.c2?'<div>• ورقة ٢ — الأول ضعف التاني</div>':'<div style="opacity:.4">• ورقة ٢: لسه ما لقيتها</div>')+
+      (f.c3?'<div>• ورقة ٣ — التالت أكبر من الأول بواحد</div>':'<div style="opacity:.4">• ورقة ٣: لسه ما لقيتها</div>')+
       '</div>';
   },
   inputs:[{label:'كود الخزنة (٣ أرقام)',num:true,max:3}],
@@ -661,12 +661,17 @@ function renderFinal(){
   }
   panel(h);
 }
+function missingMsgs(){return Object.keys(MSGS).filter(function(k){return MSGS[k].real&&S.msgs.indexOf(k)<0;});}
 PZ.final={kicker:'ورا الباب الكبير',title:'حيطة الرسايل',custom:true,
-  gate:function(){return !!S.burn;},gateMsg:'فيه رسالة كدابة هنا. لازم تحرقها الأول.',
+  gate:function(){return !!S.burn&&missingMsgs().length===0;},
+  gateMsg:function(){
+    if(!S.burn)return 'فيه رسالة كدابة هنا. لازم تحرقها الأول.';
+    return 'حيطة الرسايل ناقصة: لسه ناقصك '+missingMsgs().length+' رسالة. افتح الخريطة وارجع للأوضة اللي فيها، وكل رسالة حقيقية تحتها طيارة ورق.';
+  },
   hints:['الطيارة مكتوب عليها «أول الكلام»: رتب الرسايل من أول أوضة لآخر أوضة.',
          'الجملة اللي كل الرسايل بتقولها في كلمتين: «مش ذنبك».'],
   prompt:function(){return '';},
-  init:function(){finalOrder=shuffle(Object.keys(MSGS).filter(function(k){return MSGS[k].real;}));finalPick=[];finalStage=0;renderFinal();}
+  init:function(){finalOrder=shuffle(Object.keys(MSGS).filter(function(k){return MSGS[k].real&&S.msgs.indexOf(k)>=0;}));finalPick=[];finalStage=0;renderFinal();}
 };
 ACT.arrPick=function(id){
   var i=finalPick.indexOf(id);
