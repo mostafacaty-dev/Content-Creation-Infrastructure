@@ -266,7 +266,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   <!-- ================= reveal ================= -->
   <div id="reveal" class="overlay" role="dialog" aria-modal="true" aria-label="اللي جوه الخزنة">
     <div class="reveal-wrap">
-      <div class="polaroid" id="polaroid" style="position:relative">
+      <div class="polaroid" id="polaroid" role="button" tabindex="0" aria-label="صورة البطل" style="position:relative">
         <div class="polaroid-inner">
           <div class="face-front">
             <svg viewBox="0 0 100 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="width:100%;height:100%">
@@ -655,6 +655,7 @@ button{touch-action:manipulation}
       el('btn-after-reveal').classList.remove('hidden');
     }, 520);
   });
+  el('polaroid').addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el('polaroid').click(); } });
   el('btn-after-reveal').addEventListener('click', function(){
     hide('reveal');
     el('stat-wrong').textContent = String(S.wrong);
