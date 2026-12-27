@@ -3,128 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-<meta name="theme-color" content="#050506">
+<meta name="theme-color" content="#060505">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="المحاولة رقم ٧ — لعبة ألغاز وهروب بالعربي المصري">
+<meta name="description" content="المحاولة رقم ٧ — ألغاز وهروب بالعربي المصري">
 <title>المحاولة رقم ٧</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0;height:100%}
-body{background:#040405;color:#efe6d6;font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Geeza Pro",system-ui,-apple-system,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
-button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+body{background:#050404;color:#ece3d2;font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Geeza Pro",system-ui,-apple-system,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
 .hidden{display:none!important}
 #app{position:fixed;inset:0}
 .screen{position:absolute;inset:0;display:none;flex-direction:column}
 .screen.on{display:flex}
 
 /* ---------- intro ---------- */
-#intro{background:radial-gradient(120% 80% at 50% 0%,#1b1512 0%,#0a0908 45%,#050506 100%);overflow-y:auto;align-items:center;justify-content:center;text-align:center;padding:calc(env(safe-area-inset-top) + 26px) 22px calc(env(safe-area-inset-bottom) + 22px)}
+#intro{background:
+ radial-gradient(90% 60% at 50% 0%,rgba(255,201,138,.10),transparent 60%),
+ radial-gradient(120% 80% at 50% 100%,#17110d 0%,#0a0807 45%,#050404 100%);
+ overflow-y:auto;align-items:center;justify-content:center;text-align:center;padding:calc(env(safe-area-inset-top) + 26px) 22px calc(env(safe-area-inset-bottom) + 22px)}
 .intro-inner{width:100%;max-width:430px;display:flex;flex-direction:column;gap:14px;align-items:center;margin:auto 0}
-.kicker{font-size:11.5px;letter-spacing:.34em;color:#c79a4b}
-#intro h1{font-size:clamp(25px,8.2vw,33px);line-height:1.38;margin:0;font-weight:700;text-shadow:0 2px 26px rgba(0,0,0,.85)}
-.lede{font-size:15px;line-height:1.95;color:#b9ad99;margin:0}
-.warn{display:flex;gap:10px;align-items:flex-start;text-align:right;background:rgba(184,65,47,.1);border:1px solid rgba(184,65,47,.34);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.85;color:#e7cfc6;width:100%}
+.kicker{font-size:11.5px;letter-spacing:.34em;color:#c9a35c}
+#intro h1{font-size:clamp(26px,8.6vw,35px);line-height:1.36;margin:0;font-weight:700;text-shadow:0 2px 30px rgba(0,0,0,.9),0 0 40px rgba(201,163,92,.12)}
+.lede{font-size:15px;line-height:1.95;color:#b7ab97;margin:0}
+.warn{display:flex;gap:10px;align-items:flex-start;text-align:right;background:rgba(150,52,38,.12);border:1px solid rgba(180,72,54,.34);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.85;color:#e6cec5;width:100%}
 .warn p{margin:0}
-.warn-ico{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:#b8412f;color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:3px}
-.toggle{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);padding:11px 15px;border-radius:999px;font-size:13.5px;color:#d8cdb9;cursor:pointer;position:relative}
+.warn-ico{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:#a83b2a;color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:3px}
+.toggle{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);padding:11px 15px;border-radius:999px;font-size:13.5px;color:#d5c9b4;cursor:pointer;position:relative}
 .toggle input{position:absolute;opacity:0;width:1px;height:1px}
-.tgl{width:38px;height:22px;border-radius:999px;background:#2a2620;position:relative;transition:background .2s;flex:0 0 auto}
-.tgl::after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#8b8172;transition:transform .2s,background .2s}
-.toggle input:checked + .tgl{background:#3f6b46}
-.toggle input:checked + .tgl::after{transform:translateX(-16px);background:#cfe9c8}
-.toggle input:focus-visible + .tgl{box-shadow:0 0 0 3px rgba(199,154,75,.4)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:14px;background:linear-gradient(180deg,#d8b06a,#a97f39);color:#1a1206;font-size:16px;font-weight:700;box-shadow:0 8px 24px rgba(199,154,75,.18),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .08s}
+.tgl{width:38px;height:22px;border-radius:999px;background:#241f19;position:relative;transition:background .2s;flex:0 0 auto}
+.tgl::after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#7f7466;transition:transform .2s,background .2s}
+.toggle input:checked + .tgl{background:#38603f}
+.toggle input:checked + .tgl::after{transform:translateX(-16px);background:#c9e5c3}
+.toggle input:focus-visible + .tgl{box-shadow:0 0 0 3px rgba(201,163,92,.45)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:14px;background:linear-gradient(180deg,#d9b46d,#a87c37);color:#1a1206;font-size:16px;font-weight:700;box-shadow:0 10px 26px rgba(201,163,92,.16),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .08s}
 .btn:active{transform:scale(.97)}
 .btn.big{width:100%;min-height:56px;font-size:17px}
-.btn.ghost{background:rgba(255,255,255,.06);color:#ddd2be;border:1px solid rgba(255,255,255,.14);box-shadow:none;font-weight:600}
-.fine{font-size:12px;color:#6f6659;margin:0}
+.btn.ghost{background:rgba(255,255,255,.055);color:#dbd0bc;border:1px solid rgba(255,255,255,.13);box-shadow:none;font-weight:600}
+.fine{font-size:12px;color:#6d6457;margin:0}
 
 /* ---------- room ---------- */
-#room{background:#050506}
-.hud{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px 6px;z-index:5}
-.hud-title{font-size:12.5px;letter-spacing:.2em;color:#a99b81}
+#room{background:#050404}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px 6px;z-index:8}
+.hud-title{font-size:12px;letter-spacing:.2em;color:#9d9078}
 .hud-actions{display:flex;gap:8px}
-.chip{font-size:11.5px;padding:8px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#cfc4ae}
-.chip.off{background:rgba(63,107,70,.22);border-color:rgba(120,190,130,.4);color:#bfe0bd}
-.stage{position:relative;flex:1;overflow:hidden;background:#0a0806}
-.wall{position:absolute;inset:0 0 24% 0;background:
- radial-gradient(90% 60% at 50% 6%,rgba(255,201,138,.17),transparent 62%),
- repeating-linear-gradient(90deg,rgba(255,255,255,.026) 0 1px,transparent 1px 34px),
- linear-gradient(180deg,#1b1511,#130f0c 68%,#0d0a08)}
-.floor{position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(180deg,#191109,#0b0705);box-shadow:inset 0 14px 26px rgba(0,0,0,.85)}
-.floor::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.32) 0 2px,transparent 2px 48px)}
-.lamp{position:absolute;top:0;left:50%;transform:translateX(-50%);width:60px;height:40%;pointer-events:none;display:flex;flex-direction:column;align-items:center;z-index:2}
-.lamp-wire{width:1px;height:60%;background:linear-gradient(180deg,#2a2018,#4a3a28)}
-.bulb{width:15px;height:21px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 32%,#fff6e0,#ffc98a 62%,#8a6a3a);box-shadow:0 0 26px 11px rgba(255,201,138,.34),0 0 76px 32px rgba(255,201,138,.13);animation:bulbPulse 6s infinite}
-@keyframes bulbPulse{0%,86%,100%{opacity:1}88%{opacity:.5}90%{opacity:1}93%{opacity:.72}}
-.obj{position:absolute;padding:0;border-radius:8px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.62));z-index:3;transition:transform .1s}
+.chip{font-size:11.5px;padding:8px 11px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11);color:#cbc0ab}
+.chip.off{background:rgba(56,96,63,.25);border-color:rgba(120,190,130,.38);color:#bde0bb}
+.stage{position:relative;flex:1;overflow:hidden;background:#080605;perspective:900px}
+
+/* wall: old wood + peeling paper + damp */
+.wall{position:absolute;inset:0 0 26% 0;overflow:hidden;
+ background:
+  radial-gradient(78% 52% at 50% 2%,rgba(255,201,138,.20),transparent 60%),
+  repeating-linear-gradient(90deg,rgba(0,0,0,.62) 0 1px,rgba(255,255,255,.018) 1px 2px,transparent 2px 44px),
+  repeating-linear-gradient(91.5deg,rgba(140,96,58,.09) 0 2px,transparent 2px 7px),
+  linear-gradient(180deg,#271b13 0%,#1c1410 55%,#120d0a 100%)}
+.wall::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(28% 34% at 12% 22%,rgba(10,8,6,.75),transparent 70%),
+  radial-gradient(22% 28% at 88% 68%,rgba(10,8,6,.6),transparent 72%),
+  radial-gradient(40% 18% at 70% 88%,rgba(70,45,28,.35),transparent 75%)}
+.paper{display:none}
+.stain{position:absolute;background:radial-gradient(50% 50% at 50% 50%,rgba(48,30,18,.55),transparent 72%);filter:blur(4px);z-index:0}
+.stain.s1{left:30%;top:6%;width:26%;height:22%}
+.stain.s2{left:74%;top:8%;width:18%;height:16%}
+
+/* floor + fog + light */
+.floor{position:absolute;left:0;right:0;bottom:0;height:26%;z-index:1;
+ background:linear-gradient(180deg,#1b120c 0%,#0c0806 60%,#070504 100%);
+ box-shadow:inset 0 20px 34px rgba(0,0,0,.92)}
+.floor::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.55) 0 1px,transparent 1px 38px);opacity:.7}
+.floor::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.30) 0 1px,transparent 1px 16px);opacity:.5}
+.skirting{position:absolute;left:0;right:0;bottom:25.4%;height:2.4%;z-index:2;
+ background:linear-gradient(180deg,#3a2a1c,#1d140e);box-shadow:0 4px 10px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,220,170,.12)}
+.pool{position:absolute;left:50%;bottom:1%;width:74%;height:26%;transform:translateX(-50%);z-index:1;
+ background:radial-gradient(50% 50% at 50% 50%,rgba(255,201,138,.30),rgba(255,201,138,.08) 48%,transparent 74%);filter:blur(10px)}
+.fog{position:absolute;left:-8%;right:-8%;bottom:0;height:36%;z-index:2;pointer-events:none;
+ background:radial-gradient(55% 100% at 28% 100%,rgba(206,188,158,.075),transparent 72%),
+            radial-gradient(48% 100% at 74% 100%,rgba(206,188,158,.06),transparent 74%);
+ filter:blur(11px);animation:fogDrift 24s ease-in-out infinite alternate}
+@keyframes fogDrift{0%{transform:translate3d(-2%,0,0) scale(1)}100%{transform:translate3d(3%,-2%,0) scale(1.06)}}
+
+/* lamp */
+.lamp{position:absolute;top:0;left:50%;transform:translateX(-50%);width:60px;height:42%;pointer-events:none;z-index:4;display:flex;flex-direction:column;align-items:center}
+.lamp-wire{width:1px;height:52%;background:linear-gradient(180deg,#241a13,#4c3a26)}
+.shade{width:46px;height:26px;background:linear-gradient(180deg,#33261a,#171210);clip-path:polygon(16% 0,84% 0,100% 100%,0 100%);box-shadow:inset 0 -9px 14px rgba(255,201,138,.45);margin-top:-2px}
+.bulb{width:15px;height:21px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 32%,#fff7e4,#ffc98a 62%,#8a6a3a);box-shadow:0 0 26px 12px rgba(255,201,138,.36),0 0 82px 34px rgba(255,201,138,.14);animation:bulbPulse 6s infinite}
+@keyframes bulbPulse{0%,84%,100%{opacity:1}86%{opacity:.45}88%{opacity:1}92%{opacity:.7}}
+.beam{position:absolute;left:50%;top:26%;width:66%;height:74%;transform:translateX(-50%);z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(255,201,138,.22),rgba(255,201,138,.06) 52%,rgba(255,201,138,.02) 86%,transparent 100%);
+ clip-path:polygon(46% 0,54% 0,86% 100%,14% 100%);filter:blur(16px);mix-blend-mode:screen;opacity:.62;animation:beamPulse 9s ease-in-out infinite}
+@keyframes beamPulse{0%,100%{opacity:.54}50%{opacity:.72}}
+
+/* objects */
+.obj{position:absolute;padding:0;border-radius:6px;z-index:3;filter:drop-shadow(0 14px 20px rgba(0,0,0,.75));transition:transform .1s}
 .obj:active{transform:scale(.975)}
 .obj svg{display:block;width:100%;height:100%}
-.obj.safe{animation:safeGlow 4.2s ease-in-out infinite}
-@keyframes safeGlow{0%,100%{filter:drop-shadow(0 10px 18px rgba(0,0,0,.62))}50%{filter:drop-shadow(0 10px 18px rgba(0,0,0,.62)) drop-shadow(0 0 12px rgba(199,154,75,.28))}}
-.door{left:4%;bottom:24%;width:26%;height:44%}
-.safe{left:37%;bottom:24%;width:31%;aspect-ratio:1/1;height:auto}
-.note{left:75%;top:25%;width:16%;aspect-ratio:4/5;height:auto;transform:rotate(-4deg)}
-.frame{left:19%;top:13%;width:15%;aspect-ratio:3/4;height:auto}
-.clock{left:58%;top:6%;width:12%;aspect-ratio:1/1;height:auto}
-.skirting{position:absolute;left:0;right:0;bottom:23%;height:2.6%;background:linear-gradient(180deg,#2c2118,#1a130e);box-shadow:0 3px 8px rgba(0,0,0,.65);z-index:2}
-.rug{position:absolute;left:50%;bottom:1.5%;width:64%;height:15%;transform:translateX(-50%);background:radial-gradient(60% 60% at 50% 42%,#3b2a21,#221813 72%);border-radius:50%;box-shadow:inset 0 0 26px rgba(0,0,0,.7),0 0 0 2px rgba(122,82,58,.16);z-index:1}
-.pool{position:absolute;left:50%;bottom:7%;width:58%;height:20%;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(255,201,138,.2),transparent 72%);filter:blur(7px);z-index:1}
-.vignette{position:absolute;inset:0;pointer-events:none;z-index:5;background:radial-gradient(125% 95% at 50% 28%,transparent 52%,rgba(0,0,0,.5) 100%)}
-.shade{width:46px;height:26px;background:linear-gradient(180deg,#2e2318,#171210);clip-path:polygon(16% 0,84% 0,100% 100%,0 100%);box-shadow:inset 0 -8px 12px rgba(255,201,138,.4);margin-top:-2px}
-.dust{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:.5;background-image:radial-gradient(1px 1px at 20% 30%,rgba(255,226,178,.55),transparent),radial-gradient(1px 1px at 70% 18%,rgba(255,226,178,.4),transparent),radial-gradient(1px 1px at 44% 62%,rgba(255,226,178,.35),transparent),radial-gradient(1px 1px at 84% 52%,rgba(255,226,178,.45),transparent),radial-gradient(1px 1px at 12% 74%,rgba(255,226,178,.3),transparent);animation:dustFloat 18s linear infinite}
-@keyframes dustFloat{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-12px,0)}100%{transform:translate3d(0,0,0)}}
-.lamp-wire{width:1px;height:52%;background:linear-gradient(180deg,#2a2018,#4a3a28)}
-.stage-foot{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 12px);text-align:center;font-size:12px;color:#7d7365;z-index:6;pointer-events:none}
+.door{left:4%;bottom:25.4%;width:25%;height:45%}
+.safe{left:37%;bottom:25.4%;width:32%;aspect-ratio:1/1;height:auto;animation:safeGlow 5s ease-in-out infinite}
+@keyframes safeGlow{0%,100%{filter:drop-shadow(0 14px 20px rgba(0,0,0,.75))}50%{filter:drop-shadow(0 14px 20px rgba(0,0,0,.75)) drop-shadow(0 0 14px rgba(201,163,92,.22))}}
+.safe.opened{animation:none;filter:drop-shadow(0 0 20px rgba(255,201,138,.55))}
+.note{left:75%;top:25%;width:15%;aspect-ratio:4/5;height:auto;transform:rotate(-3.5deg)}
+.frame{left:18%;top:12%;width:15%;aspect-ratio:3/4;height:auto}
+.clock{left:57%;top:5.5%;width:11.5%;aspect-ratio:1/1;height:auto}
+.contact{position:absolute;z-index:2;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.85),transparent 72%);filter:blur(4px);pointer-events:none}
+.contact.c-door{left:2%;bottom:23%;width:30%;height:5%}
+.contact.c-safe{left:35%;bottom:23%;width:36%;height:4.5%}
 
-/* ---------- sheet ---------- */
-.sheet{position:absolute;left:0;right:0;bottom:0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px);background:linear-gradient(180deg,rgba(20,17,14,.97),rgba(9,8,7,.99));border-top:1px solid rgba(255,255,255,.08);border-radius:18px 18px 0 0;transform:translateY(115%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:25}
+/* grain + vignette */
+.grain{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:.16;mix-blend-mode:overlay}
+.vignette{position:absolute;inset:0;pointer-events:none;z-index:7;
+ background:radial-gradient(120% 92% at 50% 26%,transparent 44%,rgba(0,0,0,.62) 100%)}
+.stage-foot{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 12px);text-align:center;font-size:12px;color:#7b7163;z-index:8;pointer-events:none;transition:opacity .6s}
+
+/* sheet */
+.sheet{position:absolute;left:0;right:0;bottom:0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px);background:linear-gradient(180deg,rgba(22,18,15,.97),rgba(8,7,6,.99));border-top:1px solid rgba(201,163,92,.18);border-radius:18px 18px 0 0;transform:translateY(115%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:25}
 .sheet.on{transform:translateY(0)}
-.sheet-body h3{margin:0 0 6px;font-size:16px;color:#e9dcc2}
-.sheet-body p{margin:0 0 14px;font-size:14.5px;line-height:1.95;color:#b8ab95}
+.sheet-body h3{margin:0 0 6px;font-size:16px;color:#e7d9be}
+.sheet-body p{margin:0 0 14px;font-size:14.5px;line-height:1.95;color:#b5a893}
 .sheet-body .btn{width:100%}
 
-/* ---------- overlays ---------- */
-.overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,4,5,.88);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:30}
+/* overlays */
+.overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,3,3,.9);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:30}
 .overlay.on{display:flex}
-.panel{width:100%;max-width:430px;background:linear-gradient(180deg,#171311,#0d0b0a);border:1px solid rgba(199,154,75,.22);border-radius:20px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.7);max-height:calc(100dvh - 36px);overflow-y:auto}
-.panel-kicker{font-size:11px;letter-spacing:.3em;color:#c79a4b}
-.panel h2{margin:6px 0 12px;font-size:21px}
-.riddle{margin:0 0 16px;font-size:15.5px;line-height:2.05;color:#c8bca6;background:rgba(255,255,255,.03);border-right:3px solid rgba(199,154,75,.5);padding:10px 12px;border-radius:8px}
-.code-input{width:100%;text-align:center;font-size:34px;letter-spacing:.4em;padding:12px 10px 12px 22px;border-radius:14px;background:#0a0806;border:1px solid rgba(199,154,75,.35);color:#ffd89a;font-variant-numeric:tabular-nums;direction:ltr;font-family:ui-monospace,Menlo,Consolas,monospace}
-.code-input::placeholder{color:#4a4238}
-.code-input:focus{outline:none;border-color:#c79a4b;box-shadow:0 0 0 3px rgba(199,154,75,.16)}
-.puzzle-msg{min-height:22px;font-size:13.5px;color:#d98d78;margin:10px 0 6px;text-align:center;line-height:1.7}
-.puzzle-msg.ok{color:#a8cf9b}
+.panel{width:100%;max-width:430px;background:linear-gradient(180deg,#181412,#0c0a09);border:1px solid rgba(201,163,92,.2);border-radius:20px;padding:20px;box-shadow:0 26px 64px rgba(0,0,0,.8);max-height:calc(100dvh - 36px);overflow-y:auto}
+.panel-kicker{font-size:11px;letter-spacing:.3em;color:#c9a35c}
+.panel h2{margin:6px 0 10px;font-size:21px}
+.riddle{margin:0 0 14px;font-size:15.5px;line-height:2.05;color:#c6baa4;background:rgba(255,255,255,.028);border-right:3px solid rgba(201,163,92,.5);padding:10px 12px;border-radius:8px}
+.whisper-line{margin:0 0 14px;font-size:13px;line-height:1.85;color:#8d8271;font-style:italic}
+.code-input{width:100%;text-align:center;font-size:34px;letter-spacing:.4em;padding:12px 10px 12px 22px;border-radius:14px;background:#080605;border:1px solid rgba(201,163,92,.32);color:#ffd89a;font-variant-numeric:tabular-nums;direction:ltr;font-family:ui-monospace,Menlo,Consolas,monospace}
+.code-input::placeholder{color:#463f36}
+.code-input:focus{outline:none;border-color:#c9a35c;box-shadow:0 0 0 3px rgba(201,163,92,.16)}
+.puzzle-msg{min-height:22px;font-size:13.5px;color:#d78a74;margin:10px 0 6px;text-align:center;line-height:1.7}
+.puzzle-msg.ok{color:#a6cd99}
 .panel-actions{display:flex;gap:8px;flex-wrap:wrap}
 .panel-actions .btn{flex:1 1 auto;min-height:48px;font-size:15px}
 
-/* ---------- reveal ---------- */
-.reveal-wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
-.polaroid{width:min(70vw,270px);aspect-ratio:1/1.12;background:#e9e2d2;padding:10px 10px 44px;border-radius:3px;box-shadow:0 26px 60px rgba(0,0,0,.8);perspective:900px;cursor:pointer}
+/* reveal */
+.reveal-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.polaroid{width:min(68vw,258px);aspect-ratio:1/1.12;background:#e6ddc9;padding:9px 9px 42px;border-radius:3px;box-shadow:0 28px 64px rgba(0,0,0,.85);perspective:900px;cursor:pointer;position:relative}
 .polaroid-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,.9,.2,1)}
 .polaroid.flipped .polaroid-inner{transform:rotateY(180deg)}
 .face-front,.face-back{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:2px;overflow:hidden}
 .face-front{background:#2b2620;display:grid;place-items:center}
-.face-back{transform:rotateY(180deg);background:#efe8d8;color:#2a231a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;text-align:center}
+.face-back{transform:rotateY(180deg);background:#ece4d2;color:#2a231a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:14px;text-align:center}
 .face-back p{margin:0;font-size:16px;line-height:1.95;font-weight:700}
 .face-back span{font-size:11.5px;color:#7a6a52}
-.reveal-tap{font-size:12.5px;color:#8d8271;margin:0}
+.reveal-tap{font-size:12.5px;color:#8b8070;margin:0}
 .ending-title{font-size:22px;margin:0 0 10px}
 .stats{display:flex;gap:10px;margin:14px 0 18px;flex-wrap:wrap}
-.stat{flex:1 1 40%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px;text-align:center}
-.stat b{display:block;font-size:19px;color:#e5c68a}
-.stat span{font-size:11.5px;color:#8d8271}
+.stat{flex:1 1 40%;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:19px;color:#e2c286}
+.stat span{font-size:11.5px;color:#8b8070}
 
-/* ---------- scares ---------- */
+/* scares */
 #flicker{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:60}
 #flicker.on{animation:flick .8s steps(1,end) 1}
-@keyframes flick{0%{opacity:0}8%{opacity:.94}16%{opacity:.04}26%{opacity:.86}34%{opacity:.08}44%{opacity:.72}56%{opacity:.02}70%{opacity:.52}100%{opacity:0}}
-#face{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;z-index:70;background:rgba(0,0,0,.42)}
+@keyframes flick{0%{opacity:0}8%{opacity:.95}16%{opacity:.03}26%{opacity:.88}34%{opacity:.06}44%{opacity:.74}56%{opacity:.02}70%{opacity:.54}100%{opacity:0}}
+#face{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;z-index:70;background:rgba(0,0,0,.45)}
 #face.on{animation:faceIn 1.2s ease-out 1}
 @keyframes faceIn{0%{opacity:0;transform:scale(.55)}6%{opacity:1;transform:scale(1.06)}12%{transform:scale(1)}86%{opacity:1;transform:scale(1.03)}100%{opacity:0;transform:scale(1.12)}}
 #face svg{width:min(76vw,330px);height:auto;filter:contrast(1.3) saturate(.35) brightness(1.04) drop-shadow(0 0 44px rgba(0,0,0,.95))}
-@media (prefers-reduced-motion: reduce){.bulb,.dust,.obj.safe{animation:none}}
+@media (prefers-reduced-motion: reduce){.bulb,.fog,.beam,.safe{animation:none}}
 </style>
 </head>
 <body>
@@ -134,8 +173,8 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   <section id="intro" class="screen on">
     <div class="intro-inner">
       <div class="kicker">المحاولة رقم ٧</div>
-      <h1>صحي في بيت قديم<br>ومش فاكر حاجة</h1>
-      <p class="lede">حاولت تهرب ٦ مرات. كل مرة نسيت. المرة دي سايب لنفسك رسايل في الأوضة.</p>
+      <h1>البيت ده جواك</h1>
+      <p class="lede">كل أوضة هنا حاجة إنت مش عايز تفتكرها. حاولت تهرب ٦ مرات، وكل مرة رجعت. وفيه حاجة ساكنة في البيت، مش من دماغك — هي اللي بتمسحك.</p>
       <div class="warn">
         <span class="warn-ico">!</span>
         <p>قبل ما تبدأ: اللعبة فيها خضات مفاجئة وأصوات عالية. لو مش حابب، اقفلها من الزرار اللي تحت.</p>
@@ -153,89 +192,187 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   <!-- ================= room ================= -->
   <section id="room" class="screen">
     <div class="hud">
-      <div class="hud-title">الأوضة الأولى</div>
+      <div class="hud-title">الأوضة الأولى · الخزنة</div>
       <div class="hud-actions">
         <button id="btn-scare" class="chip" aria-pressed="true">الخضات: شغالة</button>
         <button id="btn-reset" class="chip">من الأول</button>
       </div>
     </div>
     <div class="stage" id="stage">
-      <div class="wall"></div>
+      <div class="wall">
+        <div class="stain s1"></div>
+        <div class="stain s2"></div>
+      </div>
       <div class="floor"></div>
       <div class="skirting"></div>
       <div class="pool"></div>
+      <div class="beam"></div>
+      <div class="fog"></div>
       <div class="lamp"><div class="lamp-wire"></div><div class="shade"></div><div class="bulb" id="bulb"></div></div>
+
+      <div class="contact c-door"></div>
+      <div class="contact c-safe"></div>
 
       <button class="obj door" id="obj-door" aria-label="الباب">
         <svg viewBox="0 0 100 180" preserveAspectRatio="none" aria-hidden="true">
-          <rect x="2" y="0" width="96" height="180" rx="3" fill="#291e15"/>
-          <rect x="7" y="4" width="86" height="176" rx="2" fill="#3a2a1d"/>
-          <rect x="16" y="16" width="68" height="58" rx="2" fill="none" stroke="#241a12" stroke-width="3"/>
-          <rect x="16" y="92" width="68" height="66" rx="2" fill="none" stroke="#241a12" stroke-width="3"/>
-          <circle cx="78" cy="86" r="5" fill="#c79a4b" opacity=".85"/>
-          <rect x="70" y="80" width="4" height="12" rx="2" fill="#8a6a3a"/>
+          <defs>
+            <linearGradient id="doorW" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#4a3220"/><stop offset=".18" stop-color="#3b2718"/>
+              <stop offset=".55" stop-color="#33210f"/><stop offset="1" stop-color="#20150c"/>
+            </linearGradient>
+            <linearGradient id="panelIn" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="rgba(0,0,0,.55)"/><stop offset=".5" stop-color="rgba(0,0,0,.22)"/><stop offset="1" stop-color="rgba(0,0,0,.62)"/>
+            </linearGradient>
+            <linearGradient id="underLight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="rgba(255,201,138,0)"/><stop offset="1" stop-color="rgba(255,201,138,.6)"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="100" height="180" fill="#1a110a"/>
+          <rect x="5" y="2" width="90" height="178" fill="url(#doorW)"/>
+          <rect x="88" y="2" width="7" height="178" fill="rgba(0,0,0,.42)"/>
+          <g stroke="rgba(0,0,0,.38)" stroke-width="1" opacity=".7">
+            <line x1="18" y1="4" x2="18" y2="176"/><line x1="34" y1="4" x2="34" y2="176"/>
+            <line x1="52" y1="4" x2="52" y2="176"/><line x1="70" y1="4" x2="70" y2="176"/>
+            <line x1="86" y1="4" x2="86" y2="176"/>
+          </g>
+          <rect x="14" y="14" width="72" height="66" fill="url(#panelIn)" stroke="rgba(255,220,180,.09)" stroke-width="1.5"/>
+          <rect x="14" y="94" width="72" height="72" fill="url(#panelIn)" stroke="rgba(255,220,180,.09)" stroke-width="1.5"/>
+          <rect x="5" y="2" width="3" height="178" fill="rgba(255,210,160,.07)"/>
+          <circle cx="82" cy="88" r="4.6" fill="#c9a35c" opacity=".92"/>
+          <circle cx="80.6" cy="86.6" r="1.6" fill="#f6dda6" opacity=".55"/>
+          <rect x="78" y="82" width="2.8" height="12" rx="1.4" fill="#8d6a34"/>
+          <rect x="5" y="175" width="90" height="5" fill="url(#underLight)"/>
         </svg>
       </button>
 
       <button class="obj frame" id="obj-frame" aria-label="صورة على الحيطة">
         <svg viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true">
-          <rect x="2" y="2" width="96" height="116" rx="2" fill="#3a2c1e"/>
-          <rect x="9" y="9" width="82" height="102" fill="#1d1a16"/>
-          <circle cx="33" cy="46" r="9" fill="#4a4238"/><circle cx="67" cy="46" r="9" fill="#4a4238"/>
-          <circle cx="50" cy="82" r="7" fill="#4a4238"/>
-          <g stroke="#a8a094" stroke-width="1.6" opacity=".7">
-            <line x1="26" y1="39" x2="40" y2="53"/><line x1="40" y1="39" x2="26" y2="53"/>
-            <line x1="60" y1="39" x2="74" y2="53"/><line x1="74" y1="39" x2="60" y2="53"/>
-            <line x1="44" y1="76" x2="56" y2="88"/><line x1="56" y1="76" x2="44" y2="88"/>
+          <defs>
+            <linearGradient id="fr" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5c452a"/><stop offset=".5" stop-color="#3a2a1a"/><stop offset="1" stop-color="#231910"/>
+            </linearGradient>
+            <radialGradient id="photoV" cx="50%" cy="45%" r="64%">
+              <stop offset="55%" stop-color="rgba(0,0,0,0)"/><stop offset="100%" stop-color="rgba(0,0,0,.6)"/>
+            </radialGradient>
+          </defs>
+          <rect x="1" y="1" width="98" height="118" fill="url(#fr)"/>
+          <rect x="8" y="8" width="84" height="104" fill="#241f18"/>
+          <circle cx="34" cy="42" r="11" fill="#4c443a"/>
+          <circle cx="66" cy="42" r="11" fill="#4c443a"/>
+          <path d="M20 84 C20 68 26 60 34 60 C42 60 48 68 48 84 Z" fill="#3e372e"/>
+          <path d="M52 84 C52 68 58 60 66 60 C74 60 80 68 80 84 Z" fill="#3e372e"/>
+          <circle cx="50" cy="77" r="6.6" fill="#5f5649"/>
+          <circle cx="47.6" cy="76.4" r="1" fill="#1a1713"/><circle cx="52.4" cy="76.4" r="1" fill="#1a1713"/>
+          <path d="M47.8 79.8 C49.2 81 50.8 81 52.2 79.8" stroke="#1a1713" stroke-width=".9" fill="none"/>
+          <path d="M44 96 C44 90 47 87 50 87 C53 87 56 90 56 96 Z" fill="#544c41"/>
+          <g stroke="rgba(228,222,208,.72)" stroke-width="1.7">
+            <line x1="26" y1="34" x2="42" y2="50"/><line x1="42" y1="34" x2="26" y2="50"/>
+            <line x1="58" y1="34" x2="74" y2="50"/><line x1="74" y1="34" x2="58" y2="50"/>
           </g>
+          <rect x="8" y="8" width="84" height="104" fill="url(#photoV)"/>
         </svg>
       </button>
 
       <button class="obj clock" id="obj-clock" aria-label="ساعة على الحيطة">
         <svg viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="50" cy="50" r="46" fill="#141110" stroke="#3a2f22" stroke-width="4"/>
-          <circle cx="50" cy="50" r="38" fill="none" stroke="#2a231a" stroke-width="1"/>
-          <g stroke="#5a4a34" stroke-width="2">
-            <line x1="50" y1="14" x2="50" y2="20"/><line x1="50" y1="80" x2="50" y2="86"/>
-            <line x1="14" y1="50" x2="20" y2="50"/><line x1="80" y1="50" x2="86" y2="50"/>
+          <defs>
+            <radialGradient id="clk" cx="42%" cy="34%" r="70%">
+              <stop offset="0" stop-color="#2a2622"/><stop offset="70%" stop-color="#161311"/><stop offset="100%" stop-color="#0c0a09"/>
+            </radialGradient>
+          </defs>
+          <circle cx="50" cy="50" r="47" fill="#2b2118"/>
+          <circle cx="50" cy="50" r="42" fill="url(#clk)"/>
+          <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,220,170,.14)" stroke-width="1.5"/>
+          <g stroke="#5b4b36" stroke-width="2">
+            <line x1="50" y1="13" x2="50" y2="19"/><line x1="50" y1="81" x2="50" y2="87"/>
+            <line x1="13" y1="50" x2="19" y2="50"/><line x1="81" y1="50" x2="87" y2="50"/>
           </g>
-          <line x1="50" y1="50" x2="71" y2="56" stroke="#c79a4b" stroke-width="4" stroke-linecap="round"/>
-          <line x1="50" y1="50" x2="41" y2="79" stroke="#e5c68a" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="50" cy="50" r="3" fill="#c79a4b"/>
+          <line x1="50" y1="50" x2="71" y2="56" stroke="#c9a35c" stroke-width="4" stroke-linecap="round"/>
+          <line x1="50" y1="50" x2="41" y2="79" stroke="#e8c98c" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="50" cy="50" r="3" fill="#c9a35c"/>
+          <path d="M50 8 C72 8 92 28 92 50" stroke="rgba(255,255,255,.10)" stroke-width="6" fill="none" stroke-linecap="round"/>
         </svg>
       </button>
 
       <button class="obj safe" id="obj-safe" aria-label="خزنة">
-        <svg viewBox="0 0 120 120" preserveAspectRatio="none" aria-hidden="true">
-          <rect x="2" y="2" width="116" height="116" rx="6" fill="#1b2024"/>
-          <rect x="8" y="8" width="104" height="104" rx="4" fill="#2a3136"/>
-          <rect x="14" y="14" width="92" height="92" rx="3" fill="none" stroke="#12171a" stroke-width="2"/>
-          <circle cx="58" cy="60" r="30" fill="#39424a" stroke="#151a1d" stroke-width="2"/>
-          <circle cx="58" cy="60" r="22" fill="#4a545c"/>
-          <circle cx="58" cy="60" r="3" fill="#c79a4b"/>
-          <line x1="58" y1="60" x2="58" y2="44" stroke="#c79a4b" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="58" y1="60" x2="70" y2="64" stroke="#8a7a5a" stroke-width="2" stroke-linecap="round"/>
-          <rect x="96" y="52" width="10" height="16" rx="3" fill="#8a6a3a"/>
-          <circle cx="20" cy="20" r="2.5" fill="#12171a"/><circle cx="100" cy="20" r="2.5" fill="#12171a"/>
-          <circle cx="20" cy="100" r="2.5" fill="#12171a"/><circle cx="100" cy="100" r="2.5" fill="#12171a"/>
+        <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="mBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5b656d"/><stop offset=".35" stop-color="#39424a"/>
+              <stop offset=".62" stop-color="#4e5860"/><stop offset="1" stop-color="#212830"/>
+            </linearGradient>
+            <linearGradient id="mDoor" x1=".1" y1="0" x2=".9" y2="1">
+              <stop offset="0" stop-color="#6d7881"/><stop offset=".45" stop-color="#414a52"/><stop offset="1" stop-color="#1c2228"/>
+            </linearGradient>
+            <linearGradient id="mDial" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8b949c"/><stop offset=".5" stop-color="#4d565e"/><stop offset="1" stop-color="#2a3138"/>
+            </linearGradient>
+            <radialGradient id="mSpec" cx="28%" cy="16%" r="62%">
+              <stop offset="0" stop-color="rgba(255,255,255,.30)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/>
+            </radialGradient>
+            <radialGradient id="rust" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="rgba(126,74,42,.6)"/><stop offset="1" stop-color="rgba(126,74,42,0)"/>
+            </radialGradient>
+          </defs>
+          <rect x="2" y="3" width="116" height="115" rx="5" fill="#0e1215"/>
+          <rect x="5" y="5" width="110" height="110" rx="4" fill="url(#mBody)"/>
+          <rect x="9" y="9" width="102" height="102" rx="3" fill="url(#mDoor)"/>
+          <rect x="9" y="9" width="102" height="102" rx="3" fill="url(#mSpec)"/>
+          <g stroke="rgba(255,255,255,.07)" stroke-width="1">
+            <line x1="14" y1="30" x2="100" y2="26"/><line x1="18" y1="58" x2="104" y2="54"/>
+            <line x1="16" y1="86" x2="98" y2="90"/><line x1="22" y1="104" x2="88" y2="100"/>
+          </g>
+          <ellipse cx="22" cy="100" rx="18" ry="12" fill="url(#rust)"/>
+          <ellipse cx="102" cy="26" rx="14" ry="10" fill="url(#rust)"/>
+          <rect x="13" y="13" width="94" height="94" rx="2" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="2"/>
+          <circle cx="58" cy="60" r="31" fill="#1b2127"/>
+          <circle cx="58" cy="60" r="28" fill="url(#mDial)"/>
+          <circle cx="58" cy="60" r="28" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.5"/>
+          <circle cx="58" cy="60" r="22" fill="#414a52"/>
+          <circle cx="58" cy="60" r="22" fill="url(#mSpec)" opacity=".5"/>
+          <circle cx="58" cy="60" r="3.2" fill="#c9a35c"/>
+          <line x1="58" y1="60" x2="58" y2="43" stroke="#e2c286" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="58" y1="60" x2="71" y2="64" stroke="#9a8a68" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="96" y="50" width="11" height="20" rx="3" fill="#8d6a34"/>
+          <rect x="96" y="50" width="11" height="6" rx="3" fill="rgba(255,235,190,.25)"/>
+          <g fill="#12171b">
+            <circle cx="18" cy="18" r="2.6"/><circle cx="102" cy="18" r="2.6"/>
+            <circle cx="18" cy="102" r="2.6"/><circle cx="102" cy="102" r="2.6"/>
+          </g>
+          <g fill="rgba(255,255,255,.18)">
+            <circle cx="17.2" cy="17.2" r="1"/><circle cx="101.2" cy="17.2" r="1"/>
+            <circle cx="17.2" cy="101.2" r="1"/><circle cx="101.2" cy="101.2" r="1"/>
+          </g>
+          <path d="M96 60 L104 66 L101 76 L94 70 Z" fill="#ded4bd" opacity=".85"/>
+          <path d="M97 62 L102 66 L100 72 L95 68 Z" fill="#b3a992" opacity=".6"/>
         </svg>
       </button>
 
       <button class="obj note" id="obj-note" aria-label="ورقة على الحيطة">
         <svg viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true">
-          <rect x="4" y="6" width="92" height="110" rx="2" fill="#d9d0ba"/>
-          <g stroke="#8b8272" stroke-width="2" opacity=".5">
-            <line x1="16" y1="28" x2="84" y2="28"/><line x1="16" y1="44" x2="84" y2="44"/>
-            <line x1="16" y1="60" x2="70" y2="60"/><line x1="16" y1="76" x2="84" y2="76"/>
-            <line x1="16" y1="92" x2="58" y2="92"/>
+          <defs>
+            <linearGradient id="paperG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e0d6bd"/><stop offset=".6" stop-color="#cfc4a8"/><stop offset="1" stop-color="#b7ab8e"/>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="6" width="92" height="110" fill="url(#paperG)"/>
+          <g stroke="#7d7462" stroke-width="2" opacity=".45">
+            <line x1="15" y1="28" x2="85" y2="28"/><line x1="15" y1="44" x2="85" y2="44"/>
+            <line x1="15" y1="60" x2="70" y2="60"/><line x1="15" y1="76" x2="85" y2="76"/>
+            <line x1="15" y1="92" x2="58" y2="92"/>
           </g>
-          <rect x="30" y="0" width="40" height="12" fill="#cbbf9e" opacity=".85"/>
+          <path d="M4 110 L96 110 L96 116 L4 114 Z" fill="rgba(0,0,0,.12)"/>
+          <rect x="28" y="0" width="44" height="13" fill="#cdbf9c" opacity=".9"/>
+          <rect x="28" y="0" width="44" height="3" fill="rgba(255,255,255,.35)"/>
         </svg>
       </button>
 
-      <div class="dust"></div>
+      <svg class="grain" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <filter id="grainf"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+        <rect width="100%" height="100%" filter="url(#grainf)"/>
+      </svg>
       <div class="vignette"></div>
-      <div class="stage-foot">دوس على أي حاجة في الأوضة</div>
+      <div class="stage-foot">دوس على أي حاجة... يمكن تفتكر</div>
     </div>
 
     <div class="sheet" id="sheet" aria-hidden="true">
@@ -250,9 +387,10 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   <!-- ================= puzzle ================= -->
   <div id="puzzle" class="overlay" role="dialog" aria-modal="true" aria-labelledby="puzzle-title">
     <div class="panel">
-      <div class="panel-kicker">الخزنة</div>
+      <div class="panel-kicker">ذكرى مقفولة</div>
       <h2 id="puzzle-title">تلات أرقام</h2>
       <p class="riddle">تلات أرقام مجموعهم ١١.<br>الأول ضعف التاني،<br>والتالت أكبر من الأول بواحد.</p>
+      <p class="whisper-line">«افتحني واعرف، أو سيبني مقفولة زي كل مرة.»</p>
       <input id="code" class="code-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="---" aria-label="كود الخزنة">
       <div id="puzzle-msg" class="puzzle-msg" role="status" aria-live="polite"></div>
       <div class="panel-actions">
@@ -266,7 +404,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   <!-- ================= reveal ================= -->
   <div id="reveal" class="overlay" role="dialog" aria-modal="true" aria-label="اللي جوه الخزنة">
     <div class="reveal-wrap">
-      <div class="polaroid" id="polaroid" role="button" tabindex="0" aria-label="صورة البطل" style="position:relative">
+      <div class="polaroid" id="polaroid" role="button" tabindex="0" aria-label="صورة البطل">
         <div class="polaroid-inner">
           <div class="face-front">
             <svg viewBox="0 0 100 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="width:100%;height:100%">
@@ -284,10 +422,10 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
           </div>
           <div class="face-back">
             <p>دي مش أول مرة تحاول تهرب</p>
-            <span>مكتوبة بإيدك ورا الصورة</span>
+            <span>مكتوبة بإيدك ورا الصورة · المحاولة ٦</span>
           </div>
         </div>
-        <div style="position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:12px;color:#7a6a52">٢٠١٩</div>
+        <div style="position:absolute;bottom:11px;left:0;right:0;text-align:center;font-size:12px;color:#7a6a52">٢٠١٩</div>
       </div>
       <p class="reveal-tap" id="reveal-tap">دوس على الصورة</p>
       <button class="btn hidden" id="btn-after-reveal">كمّل</button>
@@ -298,8 +436,8 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   <div id="ending" class="overlay" role="dialog" aria-modal="true" aria-label="نهاية الأوضة الأولى">
     <div class="panel">
       <div class="panel-kicker">الأوضة ١ من ٥</div>
-      <h2 class="ending-title">الأوضة الأولى خلصت</h2>
-      <p style="margin:0;font-size:14.5px;line-height:2;color:#b8ab95">الباب اللي بعدها لسه مقفول. جرّب الأوضة دي، وقوللي رأيك، وبعدها نفتح التانية.</p>
+      <h2 class="ending-title">الخزنة اتفتحت</h2>
+      <p style="margin:0;font-size:14.5px;line-height:2;color:#b5a893">عرفت حاجة واحدة بس. البيت لسه حواليك، والباب مش مقفول. القرار الحقيقي لسه جاي في آخر أوضة.</p>
       <div class="stats">
         <div class="stat"><b id="stat-wrong">0</b><span>محاولات غلط</span></div>
         <div class="stat"><b id="stat-hint">0</b><span>تلميحات</span></div>
@@ -540,19 +678,19 @@ button{touch-action:manipulation}
 
   el('obj-door').addEventListener('click', function(){
     beep(180, 0.08, 'triangle', 0.1);
-    sheet('الباب', 'مقفول من بره. مفيش مفتاح في جيبك، ومفيش كالون من ناحية الأوضة. حاجة هنا لازم تفتحلك الطريق.');
+    sheet('الباب', 'الباب عمره ما كان مقفول. إنت اللي بتفتحه، تطلع، وترجع. السؤال مش ليه مقفول — السؤال إنت ليه راجع.');
   });
   el('obj-frame').addEventListener('click', function(){
     beep(200, 0.08, 'triangle', 0.1);
-    sheet('صورة عيلة', 'تلات وشوش. كل الوشوش مخدوشة بقلم، إلا واحد لسه باين. مش فاكره.');
+    sheet('صورة عيلة', 'تلات وشوش مخدوشة بقلم... إلا الطفل. وشه سليم، وبيبتسم. مش فاكره، بس هو اللي بيبصلك.');
   });
   el('obj-clock').addEventListener('click', function(){
     beep(240, 0.08, 'triangle', 0.1);
-    sheet('ساعة', 'واقفة على ٣:٣٣. البطارية مش ناقصة، بس العقارب مش بتتحرك.');
+    sheet('ساعة', 'واقفة على ٣:٣٣. كل ما تبص عليها تلاقيها ٣:٣٣، مهما تستنى.');
   });
   el('obj-note').addEventListener('click', function(){
     beep(260, 0.08, 'triangle', 0.1);
-    sheet('ورقة ملزوقة', 'مكتوبة بقلم رصاص، بإيدك: «لو لقيت الورقة دي يبقى نسيت تاني. أنا اللي كتبتها. أنا. المحاولة رقم ٦.»');
+    sheet('ورقة ملزوقة', 'مكتوبة بقلم رصاص، بإيدك: «لو لقيت الورقة دي يبقى نسيت تاني. أنا اللي كتبتها. أنا. المحاولة رقم ٦. الباب مش مقفول، إنت اللي بترجع.»');
   });
   el('obj-safe').addEventListener('click', function(){
     beep(300, 0.08, 'triangle', 0.12);
