@@ -103,6 +103,8 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .item.fake{border-color:rgba(160,70,55,.35);background:rgba(120,45,35,.12)}
 .map{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
 .node{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:9px 10px;font-size:12.5px;color:#c3b7a2;display:flex;align-items:center;gap:7px}
+button.node{width:100%;text-align:right;font-family:inherit;cursor:pointer;transition:transform .08s}
+button.node:active{transform:scale(.985)}
 .node b{color:#e6d3a8;font-weight:600}
 .node.locked{opacity:.5}
 .node.current{border-color:rgba(201,163,92,.55);background:rgba(201,163,92,.12)}
@@ -179,7 +181,8 @@ function load(){try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r);}catch(
   if(!S.solved)S.solved={};if(!S.found)S.found={};if(!S.msgs)S.msgs=[];
   if(!S.hints)S.hints={};if(!S.wrong)S.wrong={};if(!S.endings)S.endings={};
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var PREVIEW=null;  /* the real save, kept aside while the test menu previews a room */
+function save(){if(S&&S.__preview)return;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 load();  /* state ready before definitions that read S */
 
 /* ============ answers ============ */
@@ -344,6 +347,7 @@ function render(){
   $('stage').innerHTML=h;
   $('hudTitle').textContent='الأوضة '+S.room+' · '+room.name;
   $('hudMsgs').textContent='الرسايل: '+S.msgs.filter(function(m){return MSGS[m]&&MSGS[m].real;}).length+'/'+6;
+  var hb=$('hudBack');if(hb)hb.style.display=S.__preview?'':'none';
   $('btnSound').textContent=S.sound?'الصوت: شغال':'الصوت: مقفول';
   $('btnSound').className='chip'+(S.sound?' on':'');
 }
@@ -424,15 +428,22 @@ function openMsgs(){
   }
   panel('<div class="panel-kicker">الرسايل</div><h2>اللي لقيته</h2>'+body+'<div class="actions"><button class="btn ghost" data-act="closePanel">اقفل</button></div>');
 }
+ACT.goto=function(n){
+  n=parseInt(n,10);
+  if(!n||n>S.unlocked){return;}
+  S.room=n;save();closeAll();render();
+};
 function openMap(){
   var body='<div class="map">';
   ROOMS.forEach(function(r){
     var cls=S.room===r.id?'current':(r.id<=S.unlocked?'':'locked');
     if(r.id<=S.unlocked&&roomSolved(r.id))cls+=' done';
-    body+='<div class="node '+cls+'"><span class="dot"></span><span><b>'+r.id+'. '+r.name+'</b><br>'+(r.id>S.unlocked?'مقفولة':(roomSolved(r.id)?'خلصت':'مفتوحة'))+'</span></div>';
+    var inner='<span class="dot"></span><span><b>'+r.id+'. '+r.name+'</b><br>'+(r.id>S.unlocked?'مقفولة':(roomSolved(r.id)?'خلصت':'مفتوحة'))+'</span>';
+    body+=(r.id<=S.unlocked?'<button class="node '+cls+'" data-act="goto" data-param="'+r.id+'">'+inner+'</button>':'<div class="node '+cls+'">'+inner+'</div>');
   });
   body+='</div>';
-  body+='<p style="font-size:13px;color:#8d8271">الرسايل الحقيقية: '+S.msgs.filter(function(m){return MSGS[m]&&MSGS[m].real;}).length+' من ٦</p>';
+  body+='<p style="font-size:13px;color:#8d8271">الرسايل الحقيقية: '+S.msgs.filter(function(m){return MSGS[m]&&MSGS[m].real;}).length+' من ٦</p>'+
+        '<p style="font-size:12px;color:#8d8271">دوس على أي أوضة فتحتها ترجع لها. الأوض المقفولة بتفتح بالترتيب.</p>';
   panel('<div class="panel-kicker">خريطة البيت</div><h2>إنت فين</h2>'+body+'<div class="actions"><button class="btn ghost" data-act="closePanel">اقفل</button></div>');
 }
 
@@ -713,22 +724,32 @@ ACT.doBurn=function(){
 
 /* ============ test menu / restart ============ */
 function openTest(){
-  var h='<div class="panel-kicker">تجربة</div><h2>تنقّل سريع</h2><p>ده زرار للتجربة بس: تبدأ من الأول، أو تروح لأي أوضة على طول.</p><div class="grid7">';
+  var h='<div class="panel-kicker">تجربة</div><h2>تنقّل سريع</h2><p>ده زرار للتجربة بس: تروح لأي أوضة وتجربها من غير ما تلمس تقدمك المحفوظ.</p><div class="grid7">';
   ROOMS.forEach(function(r){h+='<button class="tile" data-act="jump" data-param="'+r.id+'">'+r.id+'. '+r.name+'</button>';});
-  h+='</div><div class="actions"><button class="btn ghost" data-act="restart">ابدأ من الأول</button><button class="btn ghost" data-act="closePanel">اقفل</button></div>';
+  h+='</div>'+(S.__preview?'<p class="fine">إنت دلوقتي في وضع التجربة: الحلول اللي بتعملها هنا مش بتتحفظ.</p>':'');
+  h+='<div class="actions">'+(S.__preview?'<button class="btn" data-act="exitPreview">ارجع للعبتي</button>':'')+'<button class="btn ghost" data-act="restart">امسح التقدم وابدأ من جديد</button><button class="btn ghost" data-act="closePanel">اقفل</button></div>';
   panel(h);
 }
 ACT.jump=function(n){
   n=parseInt(n,10);
-  for(var i=1;i<n;i++){(PUZZLES_OF[i]||[]).forEach(function(p){S.solved[p]=true;});}
-  Object.keys(MSGS).forEach(function(k){if(MSGS[k].room<n)addMsg(k);});
-  if(n>4&&S.msgs.indexOf('fake')<0)addMsg('fake');
-  if(n>=7){S.burn=true;}
-  S.room=n;if(n>S.unlocked)S.unlocked=n;
-  save();closeAll();render();
+  if(!PREVIEW)PREVIEW=JSON.parse(JSON.stringify(S));   /* snapshot the real save once */
+  var T=JSON.parse(JSON.stringify(PREVIEW));
+  for(var i=1;i<n;i++){(PUZZLES_OF[i]||[]).forEach(function(p){T.solved[p]=true;});}
+  Object.keys(MSGS).forEach(function(k){if(MSGS[k].room<n&&T.msgs.indexOf(k)<0)T.msgs.push(k);});
+  if(n>4&&T.msgs.indexOf('fake')<0)T.msgs.push('fake');
+  if(n>=7){T.burn=true;}
+  T.room=n;if(n>T.unlocked)T.unlocked=n;
+  T.__preview=true;S=T;
+  closeAll();render();
+  sheet('وضع التجربة','إنت في أوضة '+n+' للتجربة. أي حاجة بتحلها هنا مش بتتحفظ، وتقدمك الحقيقي زي ما هو. ترجع له من زرار «ارجع للعبتي».');
+};
+ACT.exitPreview=function(){
+  if(!PREVIEW){closeAll();return;}
+  S=PREVIEW;PREVIEW=null;closeAll();save();render();
+  sheet('رجعت لتقدمك','رجعناك للحفظ الحقيقي بتاعك زي ما كان قبل ما تجرب.');
 };
 ACT.restart=function(){
-  S=fresh();save();closeAll();
+  PREVIEW=null;S=fresh();save();closeAll();
   $('game').classList.remove('on');$('intro').classList.add('on');
 };
 
@@ -756,6 +777,7 @@ function shellHTML(){
      '<button class="chip" data-act="openMap">الخريطة</button>'+
      '<button class="chip" data-act="openMsgs">الرسايل</button>'+
      '<button class="chip" data-act="openTest">تجربة</button>'+
+     '<button class="chip" id="hudBack" data-act="exitPreview" style="display:none">ارجع للعبتي</button>'+
      '<button class="chip" id="btnSound" data-act="toggleSound">الصوت: شغال</button>'+
      '<button class="chip" data-act="leave">اخرج</button>'+
     '</div></div>'+
