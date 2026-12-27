@@ -309,7 +309,7 @@ document.addEventListener('click',function(e){
 function ov(id){return $(id);}
 function openOv(id){$(id).classList.add('on');}
 function closeOv(id){$(id).classList.remove('on');}
-function closeAll(){['panel','mapPanel','msgPanel','testPanel','ending'].forEach(function(i){if($(i))$(i).classList.remove('on');});}
+function closeAll(){['panel','mapPanel','msgPanel','testPanel','ending','sheet'].forEach(function(i){if($(i))$(i).classList.remove('on');});}
 function panel(html){var p=$('panel');p.innerHTML='<div class="panel">'+html+'</div>';openOv('panel');}
 function closePanel(){closeOv('panel');}
 ACT.closePanel=closePanel;
