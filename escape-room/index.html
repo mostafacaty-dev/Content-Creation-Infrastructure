@@ -664,7 +664,7 @@ PZ.ingredients={kicker:'المطبخ',title:'قفل البرطمانات',obj:'j
          'الدقيق = (الدقيق+السكر + الدقيق+اللبن − السكر+اللبن) ÷ ٢.'],
   prompt:function(){var g=S.rnd.ing,a=g[0]+g[1],b=g[1]+g[2],c=g[0]+g[2];
     return '<div class="quote">الدقيق + السكر = '+a+' كيلو<br>السكر + اللبن = '+b+' كيلو<br>الدقيق + اللبن = '+c+' كيلو</div><p>القفل بترتيب: الدقيق، وبعده السكر، وبعده اللبن.</p>';},
-  inputs:[{label:'الكود (٣ أرقام)',num:true,max:3}],
+  inputs:[{label:'الكود (٣ أرقام: دقيق، سكر، لبن)',num:true,max:3}],
   check:function(v){return matchNum(v[0],S.rnd.ing.join(''));},
   onSolve:function(){render();sheet('البرطمانات','البرطمانات اتفتحت. جوه واحد منهم كيس سكر مكتوب عليه بإيد آدم: «لأخويا».');}
 };
@@ -693,7 +693,7 @@ PZ.stairs={kicker:'السلم',title:'السلم',obj:'stairs',
   onSolve:function(){render();sheet('فوق','وصلت فوق. الدرجة المكسورة تحت منك، والهدية قصادك.');}
 };
 PZ.gift={kicker:'السلم',title:'علبة الهدية',obj:'gift',
-  hints:['أول رقمين هما كود أول خزنة فتحتها في أوضة النوم.',
+  hints:['أول ٣ أرقام هما كود أول خزنة فتحتها في أوضة النوم.',
          'آخر رقم هو حل كراسة آدم.'],
   prompt:function(){return '<p>على العلبة ورقة: «ليوسف».</p><div class="quote">القفل ٤ أرقام:<br>أول خزنة فتحتها، وبعدها عمر آدم في الكراسة.</div>';},
   inputs:[{label:'كود العلبة (٤ أرقام)',num:true,max:4}],
